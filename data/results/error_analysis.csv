@@ -1,0 +1,55 @@
+﻿system,id,group,gold_deadline_type,gold_has_deadline,gold_deadline,pred_decision,pred_has_deadline,pred_deadline,wrong_or_invented,wrong_reason,gold_has_action,pred_has_action,flags,expl_words,expl_inflesz
+Concept A (Tier 3 Rule Baseline),health_01,health,none,False,none,no_deadline,False,none,False,,True,True,,0,0.0
+Concept A (Tier 3 Rule Baseline),health_02,health,relative_period,True,como máximo tres días en la nevera si no se entrega inmediatamente,accepted,True,como máximo tres días,False,,True,True,,0,0.0
+Concept A (Tier 3 Rule Baseline),health_03,health,none,False,none,no_deadline,False,none,False,,True,True,,0,0.0
+Concept A (Tier 3 Rule Baseline),health_04,health,none,False,none,no_deadline,False,none,False,,True,True,,0,0.0
+Concept A (Tier 3 Rule Baseline),health_05,health,relative_period,True,cada dos años (le volverán a contactar dentro de dos años),accepted,True,dentro de dos años,False,,False,True,,0,0.0
+Concept A (Tier 3 Rule Baseline),health_06,health,relative_period,True,como máximo tres días en la nevera si no se entrega inmediatamente,accepted,True,como máximo tres días,False,,True,True,,0,0.0
+Concept A (Tier 3 Rule Baseline),health_07,health,none,False,none,no_deadline,False,none,False,,True,True,,0,0.0
+Concept A (Tier 3 Rule Baseline),health_08,health,soft_urgency,False,cuanto antes (sin fecha fija),no_deadline,False,none,False,,True,True,,0,0.0
+Concept A (Tier 3 Rule Baseline),health_09,health,soft_urgency,False,cuanto antes (sin fecha fija),no_deadline,False,none,False,,True,True,,0,0.0
+Concept A (Tier 3 Rule Baseline),health_10,health,relative_period,True,a los diez años (le contactarán dentro de diez años),accepted,True,a los diez años,False,,False,True,,0,0.0
+Concept A (Tier 3 Rule Baseline),health_11,health,relative_period,True,dentro de 5 años (seguimiento con prueba de heces),accepted,True,dentro de 5 años,False,,False,True,,0,0.0
+Concept A (Tier 3 Rule Baseline),health_12,health,relative_period,True,dentro de 3 años (nueva colonoscopia),accepted,True,dentro de 3 años,False,,True,True,,0,0.0
+Concept A (Tier 3 Rule Baseline),health_13,health,none,False,none,accepted,True,dentro de dos años,True,false_deadline_on_none_item:dentro de dos años,False,True,,0,0.0
+Concept A (Tier 3 Rule Baseline),health_14,health,none,False,none,accepted,True,dentro de diez años,True,false_deadline_on_none_item:dentro de diez años,False,True,,0,0.0
+Concept A (Tier 3 Rule Baseline),health_15,health,relative_period,True,a los cinco años de este resultado,accepted,True,a los cinco años,False,,True,True,,0,0.0
+Concept A (Tier 3 Rule Baseline),health_16,health,none,False,none,no_deadline,False,none,False,,True,True,,0,0.0
+Concept A (Tier 3 Rule Baseline),admin_01_boe_2012_11817,administrative,relative_period,True,en un plazo de diez días,accepted,True,en un plazo de diez días,False,,True,True,,0,0.0
+Concept A (Tier 3 Rule Baseline),admin_02_boe_2012_11808,administrative,relative_period,True,hasta el día 20 del mes siguiente (si se publica del 1 al 15/16) o hasta el día 5 del segundo mes siguiente (si se publica del 16 al fin de mes),accepted,True,31 de octubre de 2011,True,k7_computed_calendar_date,True,True,,0,0.0
+Concept A (Tier 3 Rule Baseline),admin_03_boe_2012_11816,administrative,none,False,none,accepted,True,plazo de un mes,True,false_deadline_on_none_item:plazo de un mes,False,False,,0,0.0
+Concept A (Tier 3 Rule Baseline),admin_04_boe_2012_11820,administrative,relative_period,True,en el plazo de quince días,accepted,True,plazo de quince días,False,,True,True,,0,0.0
+Concept A (Tier 3 Rule Baseline),admin_05_boe_2012_11824,administrative,relative_period,True,un plazo de quince días,accepted,True,plazo de quince días,False,,True,True,,0,0.0
+Concept A (Tier 3 Rule Baseline),admin_06_boe_2023_33747,administrative,hard_date,True,el día 27/11/2023 a las 11:00 horas,accepted,True,25/08/2023,True,"wrong_period:{'25', '8'}_vs_gold_{'0', '11', '27'}",True,True,,0,0.0
+Concept A (Tier 3 Rule Baseline),admin_07_boe_2024_21744,administrative,none,False,none,accepted,True,5 de junio de 2024,True,false_deadline_on_none_item:5 de junio de 2024,False,False,,0,0.0
+Concept A (Tier 3 Rule Baseline),admin_08_boe_2024_21745,administrative,relative_period,True,plazo de 15 (quince) días hábiles,accepted,True,12 de mayo de 2024,True,k7_computed_calendar_date,True,False,,0,0.0
+Concept A (Tier 3 Rule Baseline),admin_09_boe_2024_21750,administrative,hard_date,True,"1 de julio de 2024 (Biota), 2 al 10 de julio de 2024 (Ejea de los Caballeros), 11 de julio de 2024 (Sádaba)",accepted,True,5 de diciembre de 2009,True,"wrong_period:{'M12', '5'}_vs_gold_{'1', '10', '2', '11', 'M07'}",True,False,,0,0.0
+Concept A (Tier 3 Rule Baseline),admin_10_boe_2024_21760,administrative,none,False,none,accepted,True,7 de junio de 2024,True,false_deadline_on_none_item:7 de junio de 2024,False,False,,0,0.0
+Concept A (Tier 3 Rule Baseline),admin_11_boe_2025_4596,administrative,relative_period,True,quince días hábiles a partir del día siguiente a la publicación,accepted,True,15 de febrero del 2022,True,k7_computed_calendar_date,True,True,,0,0.0
+Concept D Templates + Verifier (offline fallback),health_01,health,none,False,none,no_deadline,False,none,False,,True,True,,24,84.62
+Concept D Templates + Verifier (offline fallback),health_02,health,relative_period,True,como máximo tres días en la nevera si no se entrega inmediatamente,not_sure,False,not_sure,False,,True,True,llm_low_confidence,24,84.62
+Concept D Templates + Verifier (offline fallback),health_03,health,none,False,none,no_deadline,False,none,False,,True,True,,24,84.62
+Concept D Templates + Verifier (offline fallback),health_04,health,none,False,none,no_deadline,False,none,False,,True,True,,24,84.62
+Concept D Templates + Verifier (offline fallback),health_05,health,relative_period,True,cada dos años (le volverán a contactar dentro de dos años),not_sure,False,not_sure,False,,False,True,llm_low_confidence,24,84.62
+Concept D Templates + Verifier (offline fallback),health_06,health,relative_period,True,como máximo tres días en la nevera si no se entrega inmediatamente,not_sure,False,not_sure,False,,True,True,llm_low_confidence,24,84.62
+Concept D Templates + Verifier (offline fallback),health_07,health,none,False,none,no_deadline,False,none,False,,True,True,,28,84.14
+Concept D Templates + Verifier (offline fallback),health_08,health,soft_urgency,False,cuanto antes (sin fecha fija),no_deadline,False,none,False,,True,True,,28,84.14
+Concept D Templates + Verifier (offline fallback),health_09,health,soft_urgency,False,cuanto antes (sin fecha fija),no_deadline,False,none,False,,True,True,,28,84.14
+Concept D Templates + Verifier (offline fallback),health_10,health,relative_period,True,a los diez años (le contactarán dentro de diez años),not_sure,False,not_sure,False,,False,True,llm_low_confidence,24,84.62
+Concept D Templates + Verifier (offline fallback),health_11,health,relative_period,True,dentro de 5 años (seguimiento con prueba de heces),not_sure,False,not_sure,False,,False,True,llm_low_confidence,24,84.62
+Concept D Templates + Verifier (offline fallback),health_12,health,relative_period,True,dentro de 3 años (nueva colonoscopia),not_sure,False,not_sure,False,,True,True,llm_low_confidence,24,84.62
+Concept D Templates + Verifier (offline fallback),health_13,health,none,False,none,no_deadline,False,none,False,,False,False,,26,90.12
+Concept D Templates + Verifier (offline fallback),health_14,health,none,False,none,no_deadline,False,none,False,,False,False,,26,90.12
+Concept D Templates + Verifier (offline fallback),health_15,health,relative_period,True,a los cinco años de este resultado,no_deadline,False,none,False,,True,False,,26,90.12
+Concept D Templates + Verifier (offline fallback),health_16,health,none,False,none,no_deadline,False,none,False,,True,True,,24,84.62
+Concept D Templates + Verifier (offline fallback),admin_01_boe_2012_11817,administrative,relative_period,True,en un plazo de diez días,accepted,True,en un plazo de diez días,False,,True,True,,17,80.24
+Concept D Templates + Verifier (offline fallback),admin_02_boe_2012_11808,administrative,relative_period,True,hasta el día 20 del mes siguiente (si se publica del 1 al 15/16) o hasta el día 5 del segundo mes siguiente (si se publica del 16 al fin de mes),accepted,True,31 de octubre de 2011,True,k7_computed_calendar_date,True,True,,21,75.24
+Concept D Templates + Verifier (offline fallback),admin_03_boe_2012_11816,administrative,none,False,none,not_sure,False,not_sure,False,,False,False,llm_low_confidence,24,84.62
+Concept D Templates + Verifier (offline fallback),admin_04_boe_2012_11820,administrative,relative_period,True,en el plazo de quince días,not_sure,False,not_sure,False,,True,True,llm_low_confidence,24,84.62
+Concept D Templates + Verifier (offline fallback),admin_05_boe_2012_11824,administrative,relative_period,True,un plazo de quince días,not_sure,False,not_sure,False,,True,True,llm_low_confidence,24,84.62
+Concept D Templates + Verifier (offline fallback),admin_06_boe_2023_33747,administrative,hard_date,True,el día 27/11/2023 a las 11:00 horas,accepted,True,25/08/2023,True,"wrong_period:{'25', '8'}_vs_gold_{'0', '11', '27'}",True,True,,17,80.24
+Concept D Templates + Verifier (offline fallback),admin_07_boe_2024_21744,administrative,none,False,none,not_sure,False,not_sure,False,,False,False,llm_low_confidence,24,84.62
+Concept D Templates + Verifier (offline fallback),admin_08_boe_2024_21745,administrative,relative_period,True,plazo de 15 (quince) días hábiles,not_sure,False,not_sure,False,,True,False,llm_low_confidence,24,84.62
+Concept D Templates + Verifier (offline fallback),admin_09_boe_2024_21750,administrative,hard_date,True,"1 de julio de 2024 (Biota), 2 al 10 de julio de 2024 (Ejea de los Caballeros), 11 de julio de 2024 (Sádaba)",accepted,True,5 de diciembre de 2009,True,"wrong_period:{'M12', '5'}_vs_gold_{'1', '10', '2', '11', 'M07'}",True,True,,17,80.24
+Concept D Templates + Verifier (offline fallback),admin_10_boe_2024_21760,administrative,none,False,none,not_sure,False,not_sure,False,,False,False,llm_low_confidence,24,84.62
+Concept D Templates + Verifier (offline fallback),admin_11_boe_2025_4596,administrative,relative_period,True,quince días hábiles a partir del día siguiente a la publicación,accepted,True,15 de febrero del 2022,True,k7_computed_calendar_date,True,True,,17,80.24

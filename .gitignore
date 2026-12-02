@@ -1,0 +1,34 @@
+# Python environments & cache
+.venv/
+venv/
+env/
+__pycache__/
+*.py[cod]
+*$py.class
+.pytest_cache/
+*.egg-info/
+dist/
+build/
+
+# Local LLM weights & runtime binaries (never commit large weights)
+models/
+*.gguf
+*.bin
+*.safetensors
+
+# Downloaded / cached external corpora (reproducible via scripts/build_datasets.py)
+data/external/
+data/raw_cache/
+
+# Secrets, OS & IDE files
+.env
+.env.*
+.DS_Store
+Thumbs.db
+.idea/
+.vscode/
+
+# Any temporary logs or user uploads (app processes user text strictly in-memory)
+*.log
+tmp/
+uploads/

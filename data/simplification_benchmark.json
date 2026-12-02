@@ -1,0 +1,436 @@
+[
+  {
+    "id": "claramed_5",
+    "dataset": "ClaraMed",
+    "domain": "medical",
+    "source": "En el caso de las pacientes con capacidad de quedar embarazadas, no deberán estar embarazadas o en período de lactancia y deberán aceptar utilizar un método anticonceptivo muy eficaz en el transcurso del ensayo y durante los 14 días siguientes a la administración de la última dosis.",
+    "reference": "En el caso de las pacientes fértiles, no deberán estar embarazadas o en período de lactancia. Además, deberán aceptar utilizar un método anticonceptivo muy eficaz durante el ensayo y durante los 14 días después de administrar la última dosis."
+  },
+  {
+    "id": "claramed_9",
+    "dataset": "ClaraMed",
+    "domain": "medical",
+    "source": "Estudiar si la administración de una pequeña dosis de un anticoagulante (enoxaparina) en una etapa temprana de la infección COVID-19 puede prevenir el empeoramiento de la enfermedad y evitar la necesidad de una hospitalización.",
+    "reference": "Estudiar si administrar una pequeña dosis de un anticoagulante (enoxaparina) en una etapa temprana de la infección por COVID-19 puede prevenir que empeore la enfermedad. También se estudiará si esto evita hospitalizar al paciente."
+  },
+  {
+    "id": "claramed_17",
+    "dataset": "ClaraMed",
+    "domain": "medical",
+    "source": "Presencia de patología médica que impida la aplicación de los tratamientos, repercuta en la respuesta de estos y el proceso de cicatrización",
+    "reference": "Presencia de patología médica que impida aplicar los tratamientos, afecte en la respuesta de estos y en el proceso de cicatrización."
+  },
+  {
+    "id": "claramed_20",
+    "dataset": "ClaraMed",
+    "domain": "medical",
+    "source": "Incapacidad para el autocuidado de su tensión arterial, entender, realizar y/o autoajuste de la medicación por el paciente, incluyendo la demencia o el deterioro cognitivo importante a juicio del investigador que realice el reclutamiento",
+    "reference": "Incapacidad del paciente para cuidar por sí mismo su tensión arterial, entender, realizar y/o ajustar por sí mismo la medicación. Esta incapacidad incluye la demencia o el deterioro cognitivo importante, según el investigador que realice la selección de pacientes."
+  },
+  {
+    "id": "claramed_26",
+    "dataset": "ClaraMed",
+    "domain": "medical",
+    "source": "Ensayo Clínico aleatorizado para el análisis del dolor tras administración intramuscular de penicilina-benzatina con agujas de mayor calibre y longitud con anestésico local o no, frente a la administración con una aguja intramuscular tradicional con o sin anestésico local, en pacientes con sífilis. Estudio DOLBEN.",
+    "reference": "Ensayo clínico para analizar el dolor en pacientes con sífilis tras administrarles dentro del músculo penicilina-benzatina, con anestésico local o no. Se comparará la administración del fármaco con agujas de mayor calibre y longitud frente a la aguja tradicional. Estudio DOLBEN."
+  },
+  {
+    "id": "claramed_29",
+    "dataset": "ClaraMed",
+    "domain": "medical",
+    "source": "Incumplimiento, debido a que el sujeto no cumplió repetidamente con los procedimientos del ensayo durante el curso de su participación en los Ensayos 417-201-00007 y VIS649-201 (p. ej., sujetos que se consideró que no cumplieron con el programa de visitas, las evaluaciones del ensayo o el régimen de tratamiento). ",
+    "reference": "Incumplimiento debido a que el sujeto no cumplió repetidamente con los procedimientos durante su participación en los ensayos 417-201-00007 y VIS649-201. Por ejemplo, sujetos que no cumplieron con el programa de visitas, las evaluaciones del ensayo o el régimen de tratamiento."
+  },
+  {
+    "id": "claramed_39",
+    "dataset": "ClaraMed",
+    "domain": "medical",
+    "source": "Título público: Diagnóstico por la imagen mediante fármacos radiactivos con el objetivo de localizar glándulas paratiroideas anómalas cuando las pruebas de imagen convencionales son negativas y así poder planificar de forma óptima el tratamiento quirúrgico",
+    "reference": "Título público: Diagnóstico por imagen mediante fármacos radiactivos. Se usará para localizar glándulas paratiroideas anómalas cuando las pruebas de imagen convencionales sean negativas. Así se podrá planificar de forma óptima el tratamiento quirúrgico"
+  },
+  {
+    "id": "claramed_43",
+    "dataset": "ClaraMed",
+    "domain": "medical",
+    "source": "El paciente ha recibido tratamiento con un ISRS como monoterapia (citalopram, escitalopram, paroxetina o sertralina) durante al menos 6 semanas a una dosis autorizada para el MDE actual y con una respuesta parcial y, en opinión del investigador, puede optar a un cambio de tratamiento",
+    "reference": "El paciente ha recibido un único tratamiento con un antidepresivo (inhibidor de captación de la serotonina: citalopram, escitalopram, paroxetina o sertralina). Lo ha recibido durante al menos 6 semanas, con una dosis autorizada para el episodio actual de trastorno depresivo mayor (MDE). La respuesta, según el investigador, ha sido parcial por lo que puede optar a un cambio de tratamiento."
+  },
+  {
+    "id": "claramed_48",
+    "dataset": "ClaraMed",
+    "domain": "medical",
+    "source": "Sujetos varones y mujeres con diagnóstico de insuficiencia renal crónica terminal en HD, independientemente del tiempo de evolución, que inicie tratamiento con amikacina intravenosa.",
+    "reference": "Hombres y mujeres diagnosticados de insuficiencia renal crónica en hemodiálisis, independientemente del tiempo de evolución, que inician tratamiento con amikacina administrado en vena."
+  },
+  {
+    "id": "claramed_51",
+    "dataset": "ClaraMed",
+    "domain": "medical",
+    "source": "Se investiga la disminución del dolor agudo postoperatorio en pacientes mujeres diagnosticadas de cáncer de mama y sometidas a tratamiento quirúrgico.",
+    "reference": "Se investiga la disminución del dolor agudo tras la operación en mujeres diagnosticadas de cáncer de mama y operadas."
+  },
+  {
+    "id": "claramed_55",
+    "dataset": "ClaraMed",
+    "domain": "medical",
+    "source": "Dolor local durante la administración de paracetamol endovenoso que tiene como ácido acético excipiente.",
+    "reference": "Dolor local durante la administración en vena de paracetamol que tiene como excipiente ácido acético."
+  },
+  {
+    "id": "claramed_58",
+    "dataset": "ClaraMed",
+    "domain": "medical",
+    "source": "Para los incluidos en el grupo 1 (20 pacientes): no historia de fracaso virológico con pauta de TAR que incluyera 3TC o FTC o que en el momento del fracaso presentaban un genotipo poblacional sin las mutaciones M184V/I o K65R/E/N.",
+    "reference": "Para los incluidos en el grupo 1 (20 pacientes): no presentaban historia de fracaso del tratamiento contra el virus con pauta del tratamiento antirretroviral (contra el virus de la inmunodeficiencia humana, causante del SIDA) con los medicamentos 3TC o FTC. O bien, en el momento del fracaso la composición genética de la población no tiene mutaciones M184V/I o K65R/E/N."
+  },
+  {
+    "id": "claramed_73",
+    "dataset": "ClaraMed",
+    "domain": "medical",
+    "source": "El paciente está tomando Cladribine Tablets como parte de otro estudio en el momento del inicio de este estudio (es decir, pacientes que participan en un ensayo clínico o estudio observacional pero no recibir tabletas de Cladribine como parte de estos estudios se les permite participar en el subestudio).",
+    "reference": "Pacientes que están tomando comprimidos de cladribine como parte de otro estudio. Por ejemplo, participantes en un ensayo clínico o estudio observacional que no reciben estos comprimidos como parte del estudio pueden participar en el subestudio"
+  },
+  {
+    "id": "claramed_74",
+    "dataset": "ClaraMed",
+    "domain": "medical",
+    "source": "la enfermedad de injerto-contra-huésped es una complicación que ocurre frecuentemente despues de un transplante de células hematopoyéticas estas dañan los órganos del paciente",
+    "reference": "La enfermedad por rechazo de injerto es una complicación que ocurre frecuentemente después de un transplante de células hematopoyéticas que dañan los órganos del paciente. Las células hematopoyéticas son células inmaduras que se pueden transformar en todos los tipos de células sanguíneas, (glóbulos blancos, glóbulos rojos y plaquetas"
+  },
+  {
+    "id": "claramed_80",
+    "dataset": "ClaraMed",
+    "domain": "medical",
+    "source": "Mujeres no postmenopáusicas (mínimo 12 meses) o quirúrgicamente estériles tienen que obtener un negativo en el test de embarazo de la visita de screening y al final del estudio. ",
+    "reference": "Mujeres no en postmenopausia por menos de 12 meses o quirúrgicamente estériles. Tienen que obtener un resultado negativo en el test de embarazo de la visita de selección y al final del estudio. La postmenopausia se define como ausencia de menstruación durante 12 o más meses seguidos."
+  },
+  {
+    "id": "claramed_81",
+    "dataset": "ClaraMed",
+    "domain": "medical",
+    "source": "Los pacientes deberán tener un IMC específico de la edad y el sexo no inferior al quinto percentil de la tabla de crecimiento de los Centers for Disease Control (CDC) para niños y adolescentes (CDC, 2000).",
+    "reference": "Los pacientes deberán tener un índice de masa corporal (IMC) específico de la edad y el sexo. Este IMC será superior al quinto percentil de la tabla de crecimiento de los Centers for Disease Control (CDC) para niños y adolescentes (CDC, 2000)."
+  },
+  {
+    "id": "claramed_94",
+    "dataset": "ClaraMed",
+    "domain": "medical",
+    "source": "Será obligatorio disponer de muestras tumor archivado fijado y embebido en parafina ",
+    "reference": "Será obligatorio disponer de muestras de tejido tumoral previamente conservado y fijado en formol, incluido en parafina"
+  },
+  {
+    "id": "claramed_95",
+    "dataset": "ClaraMed",
+    "domain": "medical",
+    "source": "La hematuria macroscópica de origen desconocido.",
+    "reference": "Haber tenido sangre en la orina visible a simple vista, de origen desconocido."
+  },
+  {
+    "id": "claramed_102",
+    "dataset": "ClaraMed",
+    "domain": "medical",
+    "source": "Ensayo clínico para la identificación de biomarcadores basados en técnicas \"ómicas\" (estudio de grandes cantidades de datos), y su variabilidad inter e intraindividual que permitan la mejora en la individualización del tratamiento con tacrolimus en pacientes pediátricos trasplantados renales. ",
+    "reference": "Ensayo clínico para identificar biomarcadores basados en técnicas \"ómicas\" (estudio de grandes cantidades de datos) y su variabilidad inter e intraindividual (del individuo y respecto a otras personas). Estas técnicas permitirían mejorar un tratamiento individualizado de tacrolimus (medicamento para prevenir el rechazo del trasplante) en sujetos pediátricos con trasplante del riñón."
+  },
+  {
+    "id": "claramed_103",
+    "dataset": "ClaraMed",
+    "domain": "medical",
+    "source": "Poseer un diagnóstico del Eje I o del Eje II que no sea esquizofrenia que haya sido el foco principal del tratamiento en los 3 meses siguientes a la selección",
+    "reference": "Poseer un diagnóstico del Eje I o del Eje II que no sea esquizofrenia y que haya sido el foco principal del tratamiento en los 3 meses siguientes a la selección"
+  },
+  {
+    "id": "claramed_113",
+    "dataset": "ClaraMed",
+    "domain": "medical",
+    "source": "Rechazo resistente a esteroides del hígado o del riñón trasplantado, o una historia de rechazo tratados con esteroides alta dosis dentro de los 3 meses de seleccion.",
+    "reference": "Rechazo resistente a esteroides del hígado o del riñón trasplantado. También se excluirá a quienes hayan tenido varios rechazos tratados con esteroides a altas dosis dentro de los 3 meses de selección de los pacientes del estudio."
+  },
+  {
+    "id": "claramed_116",
+    "dataset": "ClaraMed",
+    "domain": "medical",
+    "source": "Cada sujeto (o su representante legal) deben firmar el consentimiento informado (CI) indicando que él o ella entienden el objetivo y procedimientos del estudio, y que están de acuerdo en participar en el estudio.",
+    "reference": "Cada sujeto (o su representante legal) debe firmar el consentimiento informado (CI). En él se indicará que entiende el objetivo y procedimientos del estudio y que está de acuerdo en participar en el mismo."
+  },
+  {
+    "id": "claramed_124",
+    "dataset": "ClaraMed",
+    "domain": "medical",
+    "source": "Eficacia de la penicilina en comparación a la amoxicilina en neumonía. ",
+    "reference": "Eficacia de la penicilina en comparación con la amoxicilina en neumonía. Ambos son medicamentos antibióticos (para tratar infecciones por bacterias)."
+  },
+  {
+    "id": "claramed_127",
+    "dataset": "ClaraMed",
+    "domain": "medical",
+    "source": "Recepción de un fármaco o dispositivo experimental en las 4 semanas previas a la administración de la primera dosis de la intervención del estudio",
+    "reference": "Recibir un fármaco o dispositivo experimental en las 4 semanas antes de administrar la primera dosis de la intervención del estudio"
+  },
+  {
+    "id": "claramed_129",
+    "dataset": "ClaraMed",
+    "domain": "medical",
+    "source": "Estudio de seguimiento para evaluar resistencia y la durabilidad de la respuesta al tratamiento con antivirales de acción directa (AAD) de AbbVie en sujetos que participaron en estudios clínicos de fase 2 o fase 3 para el tratamiento de la infección crónica por el virus de la hepatitis C (VHC). ",
+    "reference": "Estudio de seguimiento para evaluar la resistencia y la durabilidad de la respuesta al tratamiento con antivirales de acción directa (AAD) de AbbVie. Se estudiará en sujetos que participaron en estudios clínicos de fase 2 o fase 3 para tratar la infección crónica por el virus de la hepatitis C (VHC)."
+  },
+  {
+    "id": "claramed_132",
+    "dataset": "ClaraMed",
+    "domain": "medical",
+    "source": "Farmacocinética, eficacia y seguridad de abatacept administrado por vía subcutánea (SC) en niños y adolescentes con artritis idiopática juvenil poliarticular (AIJp) activa y respuesta inadecuada (RI) a fármacos antirreumáticos modificadores de enfermedad (FAMEs) biológicos o no biológicos ",
+    "reference": "Farmacocinética (estudio del fármaco a su paso por el cuerpo), eficacia y seguridad del medicamento abatacept. Se administrará por vía subcutánea (por debajo de la piel) en niños y adolescentes con artritis idiopática juvenil poliarticular (AIJp) activa (inflamación de varias articulaciones de causa desconocida). Estos sujetos presentan respuesta inadecuada (RI) a fármacos antirreumáticos modificadores de enfermedad (FAMEs) biológicos o no biológicos"
+  },
+  {
+    "id": "claramed_139",
+    "dataset": "ClaraMed",
+    "domain": "medical",
+    "source": "Estudio de Fase II, multicéntrico, aleatorizado, doble ciego, de grupos paralelos, controlado con placebo, con diseño adaptativo de determinación de dosis, para evaluar la eficacia y seguridad de AIN457 (secukinumab) en pacientes con esclerosis múltiple que cursa con brotes",
+    "reference": "Estudio de investigación clínica en varios centros con placebo (sustancia sin actividad farmacológica) para determinar la dosis. Dicho estudio evaluará la eficacia y seguridad de AIN457 (secukinumab) en pacientes con esclerosis múltiple que cursa con brotes."
+  },
+  {
+    "id": "claramed_143",
+    "dataset": "ClaraMed",
+    "domain": "medical",
+    "source": "Ensayo fase 3, aleatorizado, doble ciego, de nivolumab en combinación con BCG intravesical frente al tratamiento de referencia de BCG en monoterapia en pacientes con cáncer de vejiga no musculoinvasivo de alto riesgo que es persistente o recidivante después del tratamiento con BCG ",
+    "reference": "Ensayo clínico de investigación de nivolumab en combinación con el bacilo de Calmette y Guérin (BCG) administrado en la vejiga frente al tratamiento de referencia de BCG como único tratamiento. Se aplicará a pacientes con cáncer de vejiga de alto riesgo que no invade el músculo y que es persistente o reaparece después del tratamiento con BCG"
+  },
+  {
+    "id": "claramed_144",
+    "dataset": "ClaraMed",
+    "domain": "medical",
+    "source": "Estudio aleatorizado, con doble enmascaramiento y grupos paralelos, comparativo con tratamiento activo, en el que se evalúan la eficacia de la vortioxetina y la de la desvenlafaxina en pacientes adultos que sufren trastorno depresivo mayor y presentan una respuesta parcial al tratamiento con ISRS ",
+    "reference": "Estudio clínico de investigación de grupos paralelos, comparativo con tratamiento activo. En él se evalúan la eficacia de la vortioxetina y la desvenlafaxina en pacientes adultos. Estos pacientes sufrirán trastorno depresivo mayor y presentarán una respuesta parcial al tratamiento con inhibidores selectivos de la recaptación de serotonina (ISRS)"
+  },
+  {
+    "id": "claramed_151",
+    "dataset": "ClaraMed",
+    "domain": "medical",
+    "source": "Estudio multicéntrico, abierto, aleatorizado, en fase III, para evaluar el beneficio clínico de isatuximab (SAR650984) en combinación con bortezomib (Velcade®), lenalidomida (Revlimid®) y dexametasona frente a bortezomib, lenalidomida y dexametasona en pacientes con mieloma múltiple recién diagnosticado no elegibles para trasplante. ",
+    "reference": "Estudio de investigación clínico de seguridad y eficacia en varios centros. Evaluará el beneficio clínico de solo la combinación bortezomib (Velcade®), lenalidomida (Revlimid®) y dexametasona, frente a dicha combinación con el medicamento isatuximab. Los pacientes tendrán mieloma múltiple (cáncer de la sangre) y no serán candidatos a trasplante."
+  },
+  {
+    "id": "claramed_154",
+    "dataset": "ClaraMed",
+    "domain": "medical",
+    "source": "Estudio que compara risankizumab frente a placebo en pacientes con artritis psoriásica (AP) activa, que han tenido una historia previa de respuesta inadecuada o intolerancia a al menos un fármaco antirreumático modificador de la enfermedad (FAME). ",
+    "reference": "Estudio que compara el medicamento risankizumab frente a placebo (sustancia sin actividad farmacológica) en pacientes con artritis psoriásica (AP) activa. Estos pacientes han tenido una historia previa de respuesta inadecuada o de intolerancia a al menos un fármaco antirreumático modificador de la enfermedad (FAME)."
+  },
+  {
+    "id": "claramed_160",
+    "dataset": "ClaraMed",
+    "domain": "medical",
+    "source": "Estudio de fase III, abierto para evaluar la seguridad y eficacia de TMC435 más interferón pegilado alfa-2a y ribavirina administrado durante 12 semanas en sujetos sin tratamiento previo con infección crónica por VHC de genotipo 1 o genotipo 4  ",
+    "reference": "Estudio de investigación clínica para evaluar la seguridad y eficacia de TMC435 más interferón pegilado alfa-2a y ribavirina. Se administrará durante 12 semanas en sujetos sin tratamiento previo con infección crónica por virus de la hepatitis C de genotipo (variación de los genes) 1 o genotipo 4"
+  },
+  {
+    "id": "claramed_166",
+    "dataset": "ClaraMed",
+    "domain": "medical",
+    "source": "Estudio multicéntrico, aleatorizado, doble ciego, basado en eventos, que compara la eficacia y seguridad de Rivaroxaban oral con placebo en la reducción del riesgo de muerte, infarto de miocardio o ictus, en pacientes con insuficiencia cardiaca crónica y enfermedad arterial coronaria significativa tras una hospitalización por exacerbación de la insuficiencia cardiaca.",
+    "reference": "Estudio de investigación clínica en varios centros. Comparará la eficacia y seguridad de Rivaroxaban oral (tomado por la boca) con placebo (sustancia sin actividad farmacológica) en la reducción del riesgo de muerte, infarto de miocardio o ictus. Se estudiará en pacientes con insuficiencia cardiaca crónica y enfermedad arterial coronaria importante tras una hospitalización por exacerbación (empeoramiento breve) de la insuficiencia cardiaca."
+  },
+  {
+    "id": "claramed_188",
+    "dataset": "ClaraMed",
+    "domain": "medical",
+    "source": "Estudio multicéntrico, aleatorizado, doble ciego de 52 semanas de seguimiento de secukinumab subcutáneo para demostrar la eficacia evaluada mediante el Índice de severidad y área de la psoriasis a las 16 semanas de tratamiento comparado con ustekinumab y para evaluar la seguridad, tolerabilidad y eficacia a largo plazo en pacientes con psoriasis en placas de moderada a grave",
+    "reference": "Estudio en varios centros de 52 semanas de seguimiento de secukinumab administrado debajo de la piel. Se estudiará su eficacia mediante el índice de severidad y área de la psoriasis a las 16 semanas de tratamiento comparado con ustekinumab. También se evaluarán la seguridad, eficacia y si es tolerable a largo plazo en pacientes con psoriasis en placas de moderada a grave"
+  },
+  {
+    "id": "claramed_192",
+    "dataset": "ClaraMed",
+    "domain": "medical",
+    "source": "Estudio multicéntrico, aleatorizado, doble ciego, controlado con placebo, de fase III de secukinumab subcutáneo en autoinyectores, para demostrar la eficacia a las 24 semanas y para evaluar la seguridad, tolerabilidad y eficacia a largo plazo hasta 3 años en pacientes con Artritis Psoriásica activa",
+    "reference": "Estudio de secukinumab administrado por debajo de la piel en autoinyectores para demostrar su eficacia a las 24 semanas y su seguridad, y eficacia a largo plazo (hasta 3 años). También se estudiará si es tolerable. Se evaluará en pacientes con artritis psoriásica activa y será un estudio en varios centros y con placebo (sustancia sin actividad farmacológica)."
+  },
+  {
+    "id": "claramed_197",
+    "dataset": "ClaraMed",
+    "domain": "medical",
+    "source": "Ensayo de 26 semanas, multicéntrico, aleatorizado, abierto, de 2 grupos paralelos para investigar la eficacia y la seguridad de la insulina detemir frente a la insulina protamina neutra de Hagedorn en combinación con metformina y dieta/ejercicio en el control glucémico en niños y adolescentes con diabetes de tipo 2 insuficientemente controlada con metformina ± otros antidiabéticos orales ± insulina basal",
+    "reference": "Investigación de la eficacia y la seguridad de la insulina detemir frente a la insulina protamina neutra de Hagedorn en combinación con metformina y dieta/ejercicio en el control glucémico (nivel de glucosa en sangre). Se estudiará en niños y adolescentes con diabetes de tipo 2 insuficientemente controlada con metformina con o sin otros antidiabéticos orales (tomados por la boca) con o sin insulina basal (antes de la intervención). Será un ensayo de 26 semanas, en varios centros, aleatorizado, abierto, de 2 grupos paralelos."
+  },
+  {
+    "id": "claramed_204",
+    "dataset": "ClaraMed",
+    "domain": "medical",
+    "source": "Estudio de fase 2, aleatorizado, doble ciego, controlado con placebo, de rango de dosis y de dosis única para evaluar la eficacia y la seguridad de MEDI4893, un anticuerpo monoclonal humano contra la toxina alfa de Staphylococcus aureus, en sujetos adultos sometidos a ventilación mecánica",
+    "reference": "Ensayo clínico con placebo (sustancia sin actividad farmacológica) para evaluar la eficacia y la seguridad de MEDI4893, un anticuerpo monoclonal humano contra la toxina alfa de Staphylococcus aureus. Se estudiará en sujetos adultos sometidos a ventilación mecánica"
+  },
+  {
+    "id": "claramed_208",
+    "dataset": "ClaraMed",
+    "domain": "medical",
+    "source": "Ensayo clínico fase II, aleatorizado, para valorar el impacto de diferentes familias de fármacos antirretrovirales en la cinética viral en plasma seminal en pacientes con infección por el VIH sin tratamiento previo.",
+    "reference": "Ensayo clínico de investigación para evaluar la seguridad y la eficacia, y valorar el impacto de diferentes fármacos antirretrovirales (contra el virus de la inmunodeficiencia humana, causante del SIDA) en la cinética viral (variaciones del nivel de virus) en plasma de semen. Se aplicará en pacientes con infección por el virus de la inmunodeficiencia humana sin tratamiento previo."
+  },
+  {
+    "id": "claramed_210",
+    "dataset": "ClaraMed",
+    "domain": "medical",
+    "source": "Factores de riesgo médicos graves relacionados con cualquiera de los sistemas orgánicos principales o trastornos psiquiátricos graves que podrían poner en peligro la seguridad del sujeto o la integridad de los datos del estudio (incluyendo, pero no limitando: transtorno del tejido conjuntivo, enfermedad pulmonar, y desórdenes cardiacos o convulsivos)",
+    "reference": "Factores de riesgo médicos graves relacionados con cualquiera de los sistemas orgánicos principales. También, pacientes con trastornos mentales graves que podrían poner en peligro la seguridad del sujeto o la integridad de los datos del estudio. Se incluyen pero no se limitan estos factores: trastorno del tejido conjuntivo, enfermedad pulmonar, y desórdenes del corazón o convulsivos."
+  },
+  {
+    "id": "claramed_224",
+    "dataset": "ClaraMed",
+    "domain": "medical",
+    "source": "Cualquier trastorno o situación, incluidos otros trastornos mentales o neurológicos significativos que, en opinión del investigador, puedan confundir los resultados del estudio, o puedan interferir significativamente en la participación del sujeto en el estudio 20130385 o en el estudio 20110118.",
+    "reference": "Cualquier trastorno o situación (incluidos otros trastornos mentales o del sistema nervioso importantes) que, según el investigador, puedan confundir los resultados del estudio. También, los casos que puedan interferir de forma importante en la participación del sujeto en el estudio 20130385 o en el estudio 20110118."
+  },
+  {
+    "id": "somosnlp_4079",
+    "dataset": "SomosNLP-LenguajeClaro",
+    "domain": "administrative",
+    "source": "Tras la autoevaluación llevada a cabo por la Agencia para la Administración Digital de la Comunidad de Madrid, se determina que este sitio web es parcialmente conforme con el Real Decreto 1112/2018, de 7 de septiembre, debido a la falta de conformidad de los aspectos que se indican a continuación.",
+    "reference": "Después de revisar nuestro sitio web, la Agencia para la Administración Digital de la Comunidad de Madrid encontró que no cumple completamente con las normas del Real Decreto 1112/2018, de 7 de septiembre. A continuación se detallan los puntos en los que se identificaron problemas de cumplimiento."
+  },
+  {
+    "id": "somosnlp_4080",
+    "dataset": "SomosNLP-LenguajeClaro",
+    "domain": "administrative",
+    "source": "Existen determinados contenidos intrínsecamente no accesibles a lo largo de este portal como pueden ser los mapas o los vídeos, pero en todos los casos se ha intentado proporcionar una alternativa accesible. El contenido que se recoge a continuación no es accesible por lo siguiente:",
+    "reference": "En este sitio web, algunos contenidos como mapas o videos no son fáciles de usar para todas las personas. Sin embargo, se ha buscado dar una opción que sea más fácil de entender. A continuación, se explica por qué cierto contenido no es accesible:"
+  },
+  {
+    "id": "somosnlp_4081",
+    "dataset": "SomosNLP-LenguajeClaro",
+    "domain": "administrative",
+    "source": "A partir de dicha fecha se llevan a cabo revisiones parciales diarias del contenido web nuevo o modificado, tanto de las plantillas como de las páginas y documentos finales publicados, a fin de asegurar el cumplimiento de los requerimientos de accesibilidad de la Norma UNE-EN 301549:2019, considerando las excepciones del Real Decreto 1112/2018, de 7 de septiembre.",
+    "reference": "A partir de ahora, revisaremos cada día las nuevas páginas web o los cambios que se hagan en las páginas ya existentes para asegurarnos de que cumplen con las normas de accesibilidad de la Norma UNE-EN 301549:2019. Esto incluye tanto las plantillas como las páginas finales que se publican. También tendremos en cuenta las excepciones que indica el Real Decreto 1112/2018, de 7 de septiembre."
+  },
+  {
+    "id": "somosnlp_4082",
+    "dataset": "SomosNLP-LenguajeClaro",
+    "domain": "administrative",
+    "source": "Si una vez realizada una solicitud de información accesible o queja, ésta hubiera sido desestimada, no estuviera de acuerdo con la decisión adoptada, o la respuesta no cumpliera los requisitos exigidos, la persona interesada podrá iniciar una reclamación. También se podrá presentar en el caso de que haya trascurrido el plazo de veinte días hábiles sin haber obtenido respuesta.",
+    "reference": "Si después de solicitar información fácil de entender o presentar una queja, te dicen que no pueden ayudarte, no estás de acuerdo con lo que decidieron, o la respuesta no es la adecuada, puedes hacer una reclamación. También puedes hacerlo si han pasado veinte días hábiles desde que pediste la información y no has recibido ninguna respuesta."
+  },
+  {
+    "id": "somosnlp_4083",
+    "dataset": "SomosNLP-LenguajeClaro",
+    "domain": "administrative",
+    "source": "Todas las páginas proporcionan una funcionalidad de conversión de texto a voz accesible desde este icono que permiten la lectura “en voz alta” de páginas web, no sólo desde el ordenador, sino desde iPhones y smartphones incluyendo Blackberry y Android, iPads, reproductores MP3, PDAs, videoconsolas, TV interactiva en Internet y cabinas de Internet.",
+    "reference": "En todas las páginas web, hay un icono que te permite convertir el texto en voz y escuchar la lectura en voz alta. Puedes usar esta función no solo en computadoras, sino también en iPhones, smartphones (como Blackberry y Android), iPads, reproductores MP3, PDAs, videoconsolas, televisores con Internet y cabinas de Internet."
+  },
+  {
+    "id": "somosnlp_4084",
+    "dataset": "SomosNLP-LenguajeClaro",
+    "domain": "administrative",
+    "source": "El usuario de este portal no ha de descargar ni instalar ningún software. Basta con pinchar en el botón “escuchar”, y la lectura empezará de forma automática. Si selecciona parte del texto, aparecerá automáticamente un botón de reproducción al lado del puntero del ratón, permitiendo un rápido acceso a la función de lectura del texto seleccionado. Además de leer el contenido de la página, también permite resaltar el texto, frase a frase o palabra por palabra conforme se va leyendo. Al desplegar el icono de lectura de contenidos podrá configurar algunas de las características del servicio como la velocidad de lectura, los colores de resaltado de texto o el desplazamiento vertical.",
+    "reference": "En este sitio web, no necesitas descargar ni instalar ningún programa. Simplemente haz clic en el botón que dice \"escuchar\", y la lectura comenzará automáticamente. Si seleccionas una parte del texto, verás aparecer un botón de reproducción junto a tu cursor, lo que facilita escuchar esa parte del texto rápidamente.\n\nAdemás de leer lo que está en la página, también puedes resaltar el texto mientras se lee, ya sea frase por frase o palabra por palabra. Al hacer clic en el ícono de lectura, puedes ajustar algunas opciones del servicio, como la velocidad de lectura, los colores para resaltar el texto o el desplazamiento de la pantalla hacia arriba o abajo."
+  },
+  {
+    "id": "somosnlp_4085",
+    "dataset": "SomosNLP-LenguajeClaro",
+    "domain": "administrative",
+    "source": "El traspaso de funciones y servicios, o la ampliación de traspasos anteriores, es el instrumento por el que cada Comunidad Autónoma con competencias estatutarias en una determinada materia asume las funciones que integran dicha competencia y los medios materiales, personales y económicos que la Administración del Estado o sus organismos autónomos venían destinando para el desarrollo de aquellas funciones.",
+    "reference": "En cada Comunidad Autónoma, cuando se habla de traspaso de funciones y servicios, se refiere a cuando asumen las tareas y recursos que antes eran responsabilidad del Estado en un área específica. Esto implica que la Comunidad Autónoma ahora se hace cargo de esas tareas y dispone de los recursos materiales, humanos y económicos que antes eran proporcionados por el Estado o sus instituciones."
+  },
+  {
+    "id": "somosnlp_4086",
+    "dataset": "SomosNLP-LenguajeClaro",
+    "domain": "administrative",
+    "source": "El vehículo de materialización de los traspasos son los acuerdos adoptados por la correspondiente Comisión Mixta de Transferencias, tras el proceso de negociación realizado por la Administración estatal y la autonómica. Los acuerdos adoptados se elevan posteriormente al Gobierno para su aprobación por Real Decreto.",
+    "reference": "Para llevar a cabo los traspasos de competencias entre el Gobierno central y las comunidades autónomas, se utilizan acuerdos acordados en la Comisión Mixta de Transferencias, después de negociaciones entre ambos niveles de gobierno. Estos acuerdos son enviados al Gobierno para su aprobación a través de un Real Decreto."
+  },
+  {
+    "id": "somosnlp_4087",
+    "dataset": "SomosNLP-LenguajeClaro",
+    "domain": "administrative",
+    "source": "La ordenación general de la navegación marítima y de la flota civil española es también una competencia del Ministerio de Transportes y Movilidad Sostenible. Así, desde la Dirección General de la Marina Mercante se vela por la ordenación y el control del tráfico marítimo; el despacho, registro y abanderamiento de buques civiles así como la ordenación y ejecución de las inspecciones y controles técnicos, estructurales y de equipamiento de los buques civiles.",
+    "reference": "**Regulación de la navegación marítima en España**\n\n- El Ministerio de Transportes y Movilidad Sostenible es responsable de regular la navegación marítima y la flota de barcos en España.\n\n- La Dirección General de la Marina Mercante se encarga de supervisar y controlar el tráfico marítimo, registrar y banderizar barcos civiles, además de organizar inspecciones técnicas y de seguridad en los barcos civiles."
+  },
+  {
+    "id": "somosnlp_4088",
+    "dataset": "SomosNLP-LenguajeClaro",
+    "domain": "administrative",
+    "source": "Las competencias de ejecución de la política portuaria del Gobierno, se ejercen a través del organismo público Puertos del Estado, correspondiendo a los organismos públicos denominados Autoridades Portuarias la prestación de servicios generales así como la gestión del dominio público portuario.",
+    "reference": "- El Gobierno lleva a cabo la política portuaria a través de Puertos del Estado.\n- Las Autoridades Portuarias se encargan de ofrecer servicios generales y gestionar el área pública de los puertos."
+  },
+  {
+    "id": "somosnlp_4089",
+    "dataset": "SomosNLP-LenguajeClaro",
+    "domain": "administrative",
+    "source": "La Sociedad de Salvamento y Seguridad Marítima (SASEMAR) presta los servicios públicos de salvamento de la vida humana en la mar, y de la prevención y lucha contra la contaminación del medio marino, así como los servicios de seguimiento y ayuda al tráfico marítimo, de seguridad marítima y de la navegación, de remolque y asistencia a buques, y aquellos complementarios de los anteriores.",
+    "reference": "La Sociedad de Salvamento y Seguridad Marítima (SASEMAR) ayuda en el rescate de personas en el mar, evita y controla la contaminación del agua, y ofrece apoyo y asistencia a barcos. También brinda servicios para ayudar en la navegación de embarcaciones y garantizar la seguridad en el mar."
+  },
+  {
+    "id": "somosnlp_4090",
+    "dataset": "SomosNLP-LenguajeClaro",
+    "domain": "administrative",
+    "source": "El ministro de Transportes y Movilidad Sostenible, Óscar Puente, ha presidido hoy la inauguración del muelle de Raos 9, en el puerto de Santander, donde ha destacado la importancia de esta nueva estructura para impulsar la actividad y competitividad del Puerto, afianzándolo como polo logístico para las exportaciones e importaciones de vehículos.",
+    "reference": "- Hoy, el Ministro de Transportes, Óscar Puente, ha dirigido la apertura del muelle de Raos 9 en el puerto de Santander.\n- Este muelle es importante porque ayudará a mejorar la actividad y competitividad del Puerto.\n- El objetivo es hacer que el Puerto sea un lugar aún más importante para traer y llevar carros, fortaleciendo así su papel en el comercio de vehículos."
+  },
+  {
+    "id": "somosnlp_4091",
+    "dataset": "SomosNLP-LenguajeClaro",
+    "domain": "administrative",
+    "source": "El Consejo de Ministros, en su reunión de hoy y a propuesta del Ministerio de Transportes y Movilidad Sostenible, ha autorizado licitar por 14,5 millones de euros (IVA no incluido) la construcción de una nueva subestación eléctrica en el Puerto de Valencia.",
+    "reference": "Hoy, el Gobierno aprobó la construcción de una nueva subestación eléctrica en el Puerto de Valencia. Esta obra costará 14,5 millones de euros (sin incluir el IVA)."
+  },
+  {
+    "id": "somosnlp_4092",
+    "dataset": "SomosNLP-LenguajeClaro",
+    "domain": "administrative",
+    "source": "El Consejo de Ministros, en su reunión de hoy y a propuesta del Ministerio de Transportes y Movilidad Sostenible, ha autorizado licitar por 22,45 millones de euros (IVA no incluido) la construcción de una subestación eléctrica en el Puerto de Barcelona, que será el nodo principal de la red para electrificar los muelles y suministrar energía de origen renovable a los buques durante su estancia en el puerto.",
+    "reference": "Hoy, en la reunión del Consejo de Ministros, se aprobó la licitación para construir una subestación eléctrica en el Puerto de Barcelona. Esta subestación costará 22,45 millones de euros, sin incluir el IVA. En ella se conectará la red eléctrica para proporcionar energía limpia a los barcos que visiten el puerto."
+  },
+  {
+    "id": "somosnlp_4093",
+    "dataset": "SomosNLP-LenguajeClaro",
+    "domain": "administrative",
+    "source": "La Comunidad de Madrid desea estar más cerca de los madrileños. Por eso, estamos presentes en las principales redes sociales de internet, en comunicación directa con todos los habitantes de la Región, informando al momento de toda la actualidad de nuestra Comunidad. Síguenos tú también. Queremos contar contigo.",
+    "reference": "La Comunidad de Madrid quiere estar más cerca de los madrileños. Por eso, estamos en redes sociales como Facebook, Twitter e Instagram para comunicarnos directamente contigo y todos los habitantes de la Región. Publicamos noticias actuales sobre nuestra Comunidad. ¡Únete a nosotros y síguenos también! Queremos que formes parte de nuestro grupo."
+  },
+  {
+    "id": "lengclaro2023_1",
+    "dataset": "LengClaro2023",
+    "domain": "administrative",
+    "source": "Seguridad Social: Prestaciones / Pensiones de Trabajadores Aviso Cookies Este sitio web utiliza cookies para que usted tenga una mejor experiencia de usuario. Las cookies no se utilizan para recoger información de carácter personal. Para más información consulte nuestra política de cookies . Aceptar todas Rechazar todas Portal de la Seguridad social Inicio Conócenos Trabajadores Pensionistas Empresarios Sugerencias y quejas Consultas Idiomas Toggle dropdown menu Castellano Català Galego Euskara Valencià English Français Internet de la Seguridad Social --> Ir a contenido Desplegar campo de búsqueda Sugerencias y quejas Consultas Busqueda Castellano Toggle dropdown menu Castellano Català Galego Euskara Valencià English Français Introduzca su búsqueda Buscador Acceso directo al buscador Click para buscar Buscador avanzado El texto a buscar debe tener al menos 3 caracteres Inicio Conócenos Trabajadores Pensionistas Empresarios Z6_21I4H401M8LJC0ARPRHM342O52 Z6_21I4H401M8LJC0ARPRHM342G72 Error: En este navegador se ha inhabilitado Javascript. Esta pÃ¡gina necesita Javascript. Modifique los valores del navegador para permitir que se ejecute Javascript. Consulte la documentaciÃ³n para obtener instrucciones especÃ­ficas. Valore este contenido × Encuesta de satisfacción Califique esta página o el trámite relacionado. * Valoración con estrellas ¿Ha encontrado lo que buscaba o ha conseguido completar el trámite que deseaba realizar? * Valoración grado satisfacción Sí No En parte Si lo desea, ayúdenos a mejorar con su comentario. --> --> Su valoración será tratada de forma anónima. * Campos obligatorios Gracias por su participación Juntos podemos seguir mejorando este Portal {} 65850d68-8d06-4645-bde7-05374ee42ac7 Inicio Trabajadores Prestaciones / Pensiones de Trabajadores Ingreso ",
+    "reference": "Seguridad Social: Prestaciones / Pensiones de Trabajadores Aviso Cookies Este sitio web utiliza cookies para que usted tenga una mejor experiencia de usuario. Las cookies no se utilizan para recoger información de carácter personal. Para más información consulte nuestra política de cookies . Aceptar todas Rechazar todas Portal de la Seguridad social Inicio Conócenos Trabajadores Pensionistas Empresarios Sugerencias y quejas Consultas Idiomas Toggle dropdown menu Castellano Català Galego Euskara Valencià English Français Internet de la Seguridad Social --> Ir a contenido Desplegar campo de búsqueda Sugerencias y quejas Consultas Busqueda Castellano Toggle dropdown menu Castellano Català Galego Euskara Valencià English Français Introduzca su búsqueda Buscador Acceso directo al buscador Click para buscar Buscador avanzado El texto a buscar debe tener al menos 3 caracteres Inicio Conócenos Trabajadores Pensionistas Empresarios Z6_21I4H401M8LJC0ARPRHM342O52 Z6_21I4H401M8LJC0ARPRHM342G72 Error: En este navegador se ha inhabilitado Javascript. Esta pÃ¡gina necesita Javascript. Modifique los valores del navegador para permitir que se ejecute Javascript. Consulte la documentaciÃ³n para obte"
+  },
+  {
+    "id": "lengclaro2023_2",
+    "dataset": "LengClaro2023",
+    "domain": "administrative",
+    "source": "Ciudadanos TablÃ³n de anuncios Notificaciones telemÃ¡ticas Clave Id ElectrÃ³nica Registro ElectrÃ³nico Mis expedientes administrativos Novedades Información importante sobre cookies Este sitio web utiliza cookies para que usted tenga una mejor experiencia de usuario. Las cookies no se utilizan para recoger información de carácter personal. Para más información consulte nuestra política de cookies . Aceptar Aceptar solo las cookies esenciales Ir al contenido Ir a sub-enlaces Desplegar menú móvil Desplegar campo de búsqueda Sugerencias y quejas Preguntas frecuentes Castellano Castellano Català Galego Euskara Valencià English Français Acceder Cerrar sesión + ¿Seguro que quieres cerrar la sesión? Va a abandonar el portal. Si se ha identificado con certificado le recomendamos que cierre su navegador No cerrar sesión Cerrar sesión Ciudadanos Ciudadanos Informes y Certificados Variación de Datos Pensiones Incapacidad Familia Asistencia Sanitaria Afiliación, Inscripción y Modificaciones Cotización Recaudación Régimen Especial del Mar Estadísticas Otros Procedimientos Cita previa para prestaciones y otras gestiones Empresas Empresas Informes y Certificados Afiliación, Inscripción y Modificaciones Recaudación Impugnaciones ante la TGSS RED Estadísticas Prestaciones Otros Procedimientos Administraciones y Mutuas Administraciones y Mutuas Cesión de datos para las Administraciones Públicas Otros procedimientos PREMI@ss. Administración Mutua PREMI@ss. Firma Mutua SERP@. IGSS Equipo Auditoria SERP@. IGSS Organismo Auditado TRACI@ss. Administracion Mutua TRACI@ss. Administracion Entidades TRACI@ss. Firma Mutua TRACI@ss. Firma Entidades TRACI@ss. Subdirección General Control Financiero TRACI@ss. Subdirección General Contabilidad CEPROSS SARA. IGSS Organismo Auditado PANOTRATSS Z6_316419",
+    "reference": "Ciudadanos TablÃ³n de anuncios Notificaciones telemÃ¡ticas Clave Id ElectrÃ³nica Registro ElectrÃ³nico Mis expedientes administrativos Novedades Información importante sobre cookies Este sitio web utiliza cookies para que usted tenga una mejor experiencia de usuario. Las cookies no se utilizan para recoger información de carácter personal. Para más información consulte nuestra política de cookies . Aceptar Aceptar solo las cookies esenciales Ir al contenido Ir a sub-enlaces Desplegar menú móvil Desplegar campo de búsqueda Sugerencias y quejas Preguntas frecuentes Castellano Castellano Català Galego Euskara Valencià English Français Acceder Cerrar sesión + ¿Seguro que quieres cerrar la sesión? Va a abandonar el portal. Si se ha identificado con certificado le recomendamos que cierre su navegador No cerrar sesión Cerrar sesión Ciudadanos Ciudadanos Informes y Certificados Variación de Datos Pensiones Incapacidad Familia Asistencia Sanitaria Afiliación, Inscripción y Modificaciones Cotización Recaudación Régimen Especial del Mar Estadísticas Otros Procedimientos Cita previa para prestaciones y otras gestiones Empresas Empresas Informes y Certificados Afiliación, Inscripción y Modifica"
+  },
+  {
+    "id": "lengclaro2023_3",
+    "dataset": "LengClaro2023",
+    "domain": "administrative",
+    "source": "Empresas y Profesionales TablÃ³n de anuncios Notificaciones telemÃ¡ticas Clave Id ElectrÃ³nica Registro ElectrÃ³nico Mis expedientes administrativos Novedades Información importante sobre cookies Este sitio web utiliza cookies para que usted tenga una mejor experiencia de usuario. Las cookies no se utilizan para recoger información de carácter personal. Para más información consulte nuestra política de cookies . Aceptar Aceptar solo las cookies esenciales Ir al contenido Ir a sub-enlaces Desplegar menú móvil Desplegar campo de búsqueda Sugerencias y quejas Preguntas frecuentes Castellano Castellano Català Galego Euskara Valencià English Français Acceder Cerrar sesión + ¿Seguro que quieres cerrar la sesión? Va a abandonar el portal. Si se ha identificado con certificado le recomendamos que cierre su navegador No cerrar sesión Cerrar sesión Ciudadanos Ciudadanos Informes y Certificados Variación de Datos Pensiones Incapacidad Familia Asistencia Sanitaria Afiliación, Inscripción y Modificaciones Cotización Recaudación Régimen Especial del Mar Estadísticas Otros Procedimientos Cita previa para prestaciones y otras gestiones Empresas Empresas Informes y Certificados Afiliación, Inscripción y Modificaciones Recaudación Impugnaciones ante la TGSS RED Estadísticas Prestaciones Otros Procedimientos Administraciones y Mutuas Administraciones y Mutuas Cesión de datos para las Administraciones Públicas Otros procedimientos PREMI@ss. Administración Mutua PREMI@ss. Firma Mutua SERP@. IGSS Equipo Auditoria SERP@. IGSS Organismo Auditado TRACI@ss. Administracion Mutua TRACI@ss. Administracion Entidades TRACI@ss. Firma Mutua TRACI@ss. Firma Entidades TRACI@ss. Subdirección General Control Financiero TRACI@ss. Subdirección General Contabilidad CEPROSS SARA. IGSS Organismo Auditado PANOTR",
+    "reference": "Empresas y Profesionales TablÃ³n de anuncios Notificaciones telemÃ¡ticas Clave Id ElectrÃ³nica Registro ElectrÃ³nico Mis expedientes administrativos Novedades Información importante sobre cookies Este sitio web utiliza cookies para que usted tenga una mejor experiencia de usuario. Las cookies no se utilizan para recoger información de carácter personal. Para más información consulte nuestra política de cookies . Aceptar Aceptar solo las cookies esenciales Ir al contenido Ir a sub-enlaces Desplegar menú móvil Desplegar campo de búsqueda Sugerencias y quejas Preguntas frecuentes Castellano Castellano Català Galego Euskara Valencià English Français Acceder Cerrar sesión + ¿Seguro que quieres cerrar la sesión? Va a abandonar el portal. Si se ha identificado con certificado le recomendamos que cierre su navegador No cerrar sesión Cerrar sesión Ciudadanos Ciudadanos Informes y Certificados Variación de Datos Pensiones Incapacidad Familia Asistencia Sanitaria Afiliación, Inscripción y Modificaciones Cotización Recaudación Régimen Especial del Mar Estadísticas Otros Procedimientos Cita previa para prestaciones y otras gestiones Empresas Empresas Informes y Certificados Afiliación, Inscripc"
+  },
+  {
+    "id": "lengclaro2023_4",
+    "dataset": "LengClaro2023",
+    "domain": "administrative",
+    "source": "Seguridad Social: Prestaciones / Pensiones de Trabajadores Aviso Cookies Este sitio web utiliza cookies para que usted tenga una mejor experiencia de usuario. Las cookies no se utilizan para recoger información de carácter personal. Para más información consulte nuestra política de cookies . Aceptar todas Rechazar todas Portal de la Seguridad social Inicio Conócenos Trabajadores Pensionistas Empresarios Sugerencias y quejas Consultas Idiomas Toggle dropdown menu Castellano Català Galego Euskara Valencià English Français Internet de la Seguridad Social --> Ir a contenido Desplegar campo de búsqueda Sugerencias y quejas Consultas Busqueda Castellano Toggle dropdown menu Castellano Català Galego Euskara Valencià English Français Introduzca su búsqueda Buscador Acceso directo al buscador Click para buscar Buscador avanzado El texto a buscar debe tener al menos 3 caracteres Inicio Conócenos Trabajadores Pensionistas Empresarios Z6_21I4H401M8LJC0ARPRHM342O52 Z6_21I4H401M8LJC0ARPRHM342G72 Error: En este navegador se ha inhabilitado Javascript. Esta pÃ¡gina necesita Javascript. Modifique los valores del navegador para permitir que se ejecute Javascript. Consulte la documentaciÃ³n para obtener instrucciones especÃ­ficas. Valore este contenido × Encuesta de satisfacción Califique esta página o el trámite relacionado. * Valoración con estrellas ¿Ha encontrado lo que buscaba o ha conseguido completar el trámite que deseaba realizar? * Valoración grado satisfacción Sí No En parte Si lo desea, ayúdenos a mejorar con su comentario. --> --> Su valoración será tratada de forma anónima. * Campos obligatorios Gracias por su participación Juntos podemos seguir mejorando este Portal {} 9b5e05b9-90f9-490d-9fde-0cb3446fed9e Inicio Trabajadores Prestaciones / Pensiones de Trabajadores Violenci",
+    "reference": "Seguridad Social: Prestaciones / Pensiones de Trabajadores Aviso Cookies Este sitio web utiliza cookies para que usted tenga una mejor experiencia de usuario. Las cookies no se utilizan para recoger información de carácter personal. Para más información consulte nuestra política de cookies . Aceptar todas Rechazar todas Portal de la Seguridad social Inicio Conócenos Trabajadores Pensionistas Empresarios Sugerencias y quejas Consultas Idiomas Toggle dropdown menu Castellano Català Galego Euskara Valencià English Français Internet de la Seguridad Social --> Ir a contenido Desplegar campo de búsqueda Sugerencias y quejas Consultas Busqueda Castellano Toggle dropdown menu Castellano Català Galego Euskara Valencià English Français Introduzca su búsqueda Buscador Acceso directo al buscador Click para buscar Buscador avanzado El texto a buscar debe tener al menos 3 caracteres Inicio Conócenos Trabajadores Pensionistas Empresarios Z6_21I4H401M8LJC0ARPRHM342O52 Z6_21I4H401M8LJC0ARPRHM342G72 Error: En este navegador se ha inhabilitado Javascript. Esta pÃ¡gina necesita Javascript. Modifique los valores del navegador para permitir que se ejecute Javascript. Consulte la documentaciÃ³n para obte"
+  },
+  {
+    "id": "lengclaro2023_5",
+    "dataset": "LengClaro2023",
+    "domain": "administrative",
+    "source": "Seguridad Social: Pensionistas Aviso Cookies Este sitio web utiliza cookies para que usted tenga una mejor experiencia de usuario. Las cookies no se utilizan para recoger información de carácter personal. Para más información consulte nuestra política de cookies . Aceptar todas Rechazar todas Portal de la Seguridad social Inicio Conócenos Trabajadores Pensionistas Empresarios Sugerencias y quejas Consultas Idiomas Toggle dropdown menu Castellano Català Galego Euskara Valencià English Français Internet de la Seguridad Social --> Ir a contenido Desplegar campo de búsqueda Sugerencias y quejas Consultas Busqueda Castellano Toggle dropdown menu Castellano Català Galego Euskara Valencià English Français Introduzca su búsqueda Buscador Acceso directo al buscador Click para buscar Buscador avanzado El texto a buscar debe tener al menos 3 caracteres Inicio Conócenos Trabajadores Pensionistas Empresarios Z6_21I4H401M8LJC0ARPRHM342OL2 Z6_21I4H401M00C50AR9GLSVS1083 Error: En este navegador se ha inhabilitado Javascript. Esta pÃ¡gina necesita Javascript. Modifique los valores del navegador para permitir que se ejecute Javascript. Consulte la documentaciÃ³n para obtener instrucciones especÃ­ficas. Valore este contenido × Encuesta de satisfacción Califique esta página o el trámite relacionado. * Valoración con estrellas ¿Ha encontrado lo que buscaba o ha conseguido completar el trámite que deseaba realizar? * Valoración grado satisfacción Sí No En parte Si lo desea, ayúdenos a mejorar con su comentario. --> --> Su valoración será tratada de forma anónima. * Campos obligatorios Gracias por su participación Juntos podemos seguir mejorando este Portal {} ddca929f-cce4-4850-b2e7-702d46e8d9ac Inicio Pensionistas Acreditación de vivencia Acreditación de vivencia Acreditación de vivencia Ap",
+    "reference": "Seguridad Social: Pensionistas Aviso Cookies Este sitio web utiliza cookies para que usted tenga una mejor experiencia de usuario. Las cookies no se utilizan para recoger información de carácter personal. Para más información consulte nuestra política de cookies . Aceptar todas Rechazar todas Portal de la Seguridad social Inicio Conócenos Trabajadores Pensionistas Empresarios Sugerencias y quejas Consultas Idiomas Toggle dropdown menu Castellano Català Galego Euskara Valencià English Français Internet de la Seguridad Social --> Ir a contenido Desplegar campo de búsqueda Sugerencias y quejas Consultas Busqueda Castellano Toggle dropdown menu Castellano Català Galego Euskara Valencià English Français Introduzca su búsqueda Buscador Acceso directo al buscador Click para buscar Buscador avanzado El texto a buscar debe tener al menos 3 caracteres Inicio Conócenos Trabajadores Pensionistas Empresarios Z6_21I4H401M8LJC0ARPRHM342OL2 Z6_21I4H401M00C50AR9GLSVS1083 Error: En este navegador se ha inhabilitado Javascript. Esta pÃ¡gina necesita Javascript. Modifique los valores del navegador para permitir que se ejecute Javascript. Consulte la documentaciÃ³n para obtener instrucciones especÃ­fic"
+  },
+  {
+    "id": "lengclaro2023_6",
+    "dataset": "LengClaro2023",
+    "domain": "administrative",
+    "source": "Ciudadanos TablÃ³n de anuncios Notificaciones telemÃ¡ticas Clave Id ElectrÃ³nica Registro ElectrÃ³nico Mis expedientes administrativos Novedades Información importante sobre cookies Este sitio web utiliza cookies para que usted tenga una mejor experiencia de usuario. Las cookies no se utilizan para recoger información de carácter personal. Para más información consulte nuestra política de cookies . Aceptar Aceptar solo las cookies esenciales Ir al contenido Ir a sub-enlaces Desplegar menú móvil Desplegar campo de búsqueda Sugerencias y quejas Preguntas frecuentes Castellano Castellano Català Galego Euskara Valencià English Français Acceder Cerrar sesión + ¿Seguro que quieres cerrar la sesión? Va a abandonar el portal. Si se ha identificado con certificado le recomendamos que cierre su navegador No cerrar sesión Cerrar sesión Ciudadanos Ciudadanos Informes y Certificados Variación de Datos Pensiones Incapacidad Familia Asistencia Sanitaria Afiliación, Inscripción y Modificaciones Cotización Recaudación Régimen Especial del Mar Estadísticas Otros Procedimientos Cita previa para prestaciones y otras gestiones Empresas Empresas Informes y Certificados Afiliación, Inscripción y Modificaciones Recaudación Impugnaciones ante la TGSS RED Estadísticas Prestaciones Otros Procedimientos Administraciones y Mutuas Administraciones y Mutuas Cesión de datos para las Administraciones Públicas Otros procedimientos PREMI@ss. Administración Mutua PREMI@ss. Firma Mutua SERP@. IGSS Equipo Auditoria SERP@. IGSS Organismo Auditado TRACI@ss. Administracion Mutua TRACI@ss. Administracion Entidades TRACI@ss. Firma Mutua TRACI@ss. Firma Entidades TRACI@ss. Subdirección General Control Financiero TRACI@ss. Subdirección General Contabilidad CEPROSS SARA. IGSS Organismo Auditado PANOTRATSS Z6_316419",
+    "reference": "Ciudadanos TablÃ³n de anuncios Notificaciones telemÃ¡ticas Clave Id ElectrÃ³nica Registro ElectrÃ³nico Mis expedientes administrativos Novedades Información importante sobre cookies Este sitio web utiliza cookies para que usted tenga una mejor experiencia de usuario. Las cookies no se utilizan para recoger información de carácter personal. Para más información consulte nuestra política de cookies . Aceptar Aceptar solo las cookies esenciales Ir al contenido Ir a sub-enlaces Desplegar menú móvil Desplegar campo de búsqueda Sugerencias y quejas Preguntas frecuentes Castellano Castellano Català Galego Euskara Valencià English Français Acceder Cerrar sesión + ¿Seguro que quieres cerrar la sesión? Va a abandonar el portal. Si se ha identificado con certificado le recomendamos que cierre su navegador No cerrar sesión Cerrar sesión Ciudadanos Ciudadanos Informes y Certificados Variación de Datos Pensiones Incapacidad Familia Asistencia Sanitaria Afiliación, Inscripción y Modificaciones Cotización Recaudación Régimen Especial del Mar Estadísticas Otros Procedimientos Cita previa para prestaciones y otras gestiones Empresas Empresas Informes y Certificados Afiliación, Inscripción y Modifica"
+  },
+  {
+    "id": "lengclaro2023_7",
+    "dataset": "LengClaro2023",
+    "domain": "administrative",
+    "source": "Seguridad Social: Prestaciones / Pensiones de Trabajadores Aviso Cookies Este sitio web utiliza cookies para que usted tenga una mejor experiencia de usuario. Las cookies no se utilizan para recoger información de carácter personal. Para más información consulte nuestra política de cookies . Aceptar todas Rechazar todas Portal de la Seguridad social Inicio Conócenos Trabajadores Pensionistas Empresarios Sugerencias y quejas Consultas Idiomas Toggle dropdown menu Castellano Català Galego Euskara Valencià English Français Internet de la Seguridad Social --> Ir a contenido Desplegar campo de búsqueda Sugerencias y quejas Consultas Busqueda Castellano Toggle dropdown menu Castellano Català Galego Euskara Valencià English Français Introduzca su búsqueda Buscador Acceso directo al buscador Click para buscar Buscador avanzado El texto a buscar debe tener al menos 3 caracteres Inicio Conócenos Trabajadores Pensionistas Empresarios Z6_21I4H401M8LJC0ARPRHM342O52 Z6_21I4H401M8LJC0ARPRHM342G72 Error: En este navegador se ha inhabilitado Javascript. Esta pÃ¡gina necesita Javascript. Modifique los valores del navegador para permitir que se ejecute Javascript. Consulte la documentaciÃ³n para obtener instrucciones especÃ­ficas. Valore este contenido × Encuesta de satisfacción Califique esta página o el trámite relacionado. * Valoración con estrellas ¿Ha encontrado lo que buscaba o ha conseguido completar el trámite que deseaba realizar? * Valoración grado satisfacción Sí No En parte Si lo desea, ayúdenos a mejorar con su comentario. --> --> Su valoración será tratada de forma anónima. * Campos obligatorios Gracias por su participación Juntos podemos seguir mejorando este Portal {} 66a4fa36-998c-42fc-8f7b-029d1dcad12b Inicio Trabajadores Prestaciones / Pensiones de Trabajadores Asistenc",
+    "reference": "Seguridad Social: Prestaciones / Pensiones de Trabajadores Aviso Cookies Este sitio web utiliza cookies para que usted tenga una mejor experiencia de usuario. Las cookies no se utilizan para recoger información de carácter personal. Para más información consulte nuestra política de cookies . Aceptar todas Rechazar todas Portal de la Seguridad social Inicio Conócenos Trabajadores Pensionistas Empresarios Sugerencias y quejas Consultas Idiomas Toggle dropdown menu Castellano Català Galego Euskara Valencià English Français Internet de la Seguridad Social --> Ir a contenido Desplegar campo de búsqueda Sugerencias y quejas Consultas Busqueda Castellano Toggle dropdown menu Castellano Català Galego Euskara Valencià English Français Introduzca su búsqueda Buscador Acceso directo al buscador Click para buscar Buscador avanzado El texto a buscar debe tener al menos 3 caracteres Inicio Conócenos Trabajadores Pensionistas Empresarios Z6_21I4H401M8LJC0ARPRHM342O52 Z6_21I4H401M8LJC0ARPRHM342G72 Error: En este navegador se ha inhabilitado Javascript. Esta pÃ¡gina necesita Javascript. Modifique los valores del navegador para permitir que se ejecute Javascript. Consulte la documentaciÃ³n para obte"
+  }
+]

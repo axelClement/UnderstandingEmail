@@ -1,0 +1,61 @@
+{
+  "continuity_17": {
+    "orig_mean_inflesz": 54.42,
+    "boe_inflesz": 32.96,
+    "tier1_matches": 0,
+    "tier2_tp": 8,
+    "tier2_fp": 5,
+    "tier3_tp": 8,
+    "tier3_fp": 2
+  },
+  "systems": {
+    "Concept A (Tier 3 Rule Baseline)": {
+      "n": 27,
+      "tp": 10,
+      "fp": 5,
+      "fn": 5,
+      "tn": 7,
+      "deadline_recall": 0.6666666666666666,
+      "deadline_recall_str": "10/15 = 66.7% (95% Wilson 42%–85%)",
+      "no_deadline_spec": 0.5833333333333334,
+      "no_deadline_spec_str": "7/12 = 58.3% (95% Wilson 32%–81%)",
+      "action_recall": 0.8947368421052632,
+      "action_recall_str": "17/19 = 89.5% (95% Wilson 69%–97%)",
+      "action_spec_str": "3/8 = 37.5% (95% Wilson 14%–69%)",
+      "wrong_or_invented_deadlines": 10,
+      "not_sure_count": 0,
+      "not_sure_rate": 0.0,
+      "not_sure_rate_str": "0/27 = 0.0% (95% Wilson 0%–12%)",
+      "parse_errors": 0,
+      "mean_words": 0.0,
+      "words_le_80_str": "N/A",
+      "mean_inflesz": 0.0,
+      "inflesz_ge_65_str": "N/A"
+    },
+    "Concept D Templates + Verifier (offline fallback)": {
+      "n": 27,
+      "tp": 1,
+      "fp": 0,
+      "fn": 14,
+      "tn": 12,
+      "deadline_recall": 0.06666666666666667,
+      "deadline_recall_str": "1/15 = 6.7% (95% Wilson 1%–30%)",
+      "no_deadline_spec": 1.0,
+      "no_deadline_spec_str": "12/12 = 100.0% (95% Wilson 76%–100%)",
+      "action_recall": 0.8947368421052632,
+      "action_recall_str": "17/19 = 89.5% (95% Wilson 69%–97%)",
+      "action_spec_str": "5/8 = 62.5% (95% Wilson 31%–86%)",
+      "wrong_or_invented_deadlines": 4,
+      "not_sure_count": 12,
+      "not_sure_rate": 0.4444444444444444,
+      "not_sure_rate_str": "12/27 = 44.4% (95% Wilson 28%–63%)",
+      "parse_errors": 0,
+      "mean_words": 23.5,
+      "words_le_80_str": "27/27 = 100.0% (95% Wilson 88%–100%)",
+      "mean_inflesz": 84.2,
+      "inflesz_ge_65_str": "27/27 = 100.0% (95% Wilson 88%–100%)"
+    }
+  },
+  "tradeoffs": [],
+  "simplification": []
+}
