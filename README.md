@@ -68,7 +68,7 @@ ollama pull qwen2.5:3b
 ollama create salamandra-2b -f Modelfile.salamandra
 ```
 
-*(Optional alternative: if you use `llama.cpp`'s `llama-server` on `http://127.0.0.1:8080`, select `llama-server (GGUF local)` in the app sidebar or pass `--backend llama-server` to the CLI/evaluator.)*
+*(Optional CPU-only standalone alternative without Ollama on Windows: run `.\scripts\setup_local_gguf.ps1` to download `llama-server.exe` (~25 MB) and both Q4_K_M GGUF weights into `models/`, then start `.\models\bin\llama-server.exe -m .\models\qwen2.5-3b-instruct-q4_k_m.gguf --host 127.0.0.1 --port 8080 -c 4096` and select `llama-server (GGUF local)` in the app sidebar or pass `--backend llama-server` to `cli.py` / `scripts/evaluate.py`.)*
 
 ---
 
@@ -120,7 +120,7 @@ pytest tests/ -v
 
 ---
 
-## Preliminary Measured Baseline Results
+## Measured Evaluation Results (`n=27` Public Letters)
 
 Continuity check on Report 1's 17 initial letters (`in_report1_17=True`) matches the preliminary report findings:
 - Original mean INFLESZ: `54.42` (`BOE-B-2012-11817` = `32.96`)
@@ -128,13 +128,16 @@ Continuity check on Report 1's 17 initial letters (`in_report1_17=True`) matches
 - Concept A Tier 2 (any duration): `8/8 TP, 5/9 FP`
 - Concept A Tier 3 (deadline cues): `8/8 TP, 2/9 FP`
 
-Full 27-letter public test set (`16` Andalusian screening letters + `11` BOE notices; full summary in [data/results/evaluation_summary.md](data/results/evaluation_summary.md)):
+Full 27-letter public test set (`16` Andalusian screening letters + `11` BOE notices; full Wilson CIs, threshold trade-offs, SARI simplification scores, and stress tests in [data/results/evaluation_summary.md](data/results/evaluation_summary.md)):
 
-| System | Action Recall | Deadline Recall | No-Deadline Spec. | Wrong/Invented Deadlines | "Not sure" Rate | Mean INFLESZ (`>=65`) |
-| :--- | :--- | :--- | :--- | :---: | :--- | :--- |
-| Concept A (Tier 3 Rule Baseline) | `17/19 = 89.5%` | `10/15 = 66.7%` | `7/12 = 58.3%` | `10` | `0/27 = 0.0%` | N/A |
-| Concept D Templates + Verifier (offline) | `17/19 = 89.5%` | `1/15 = 6.7%` | `12/12 = 100.0%` | `4` | `12/27 = 44.4%` | `84.2` (`27/27`) |
-| Salamandra-2B & Qwen2.5-3B + Verifier | *Pending local Ollama run (`scripts/evaluate.py`)* | — | — | — | — | — |
+| System | Action Recall | Deadline Recall | No-Deadline Spec. | Wrong/Invented Deadlines | "Not sure" Rate | Mean Words (`<=80`) | Mean INFLESZ (`>=65`) |
+| :--- | :--- | :--- | :--- | :---: | :--- | :--- | :--- |
+| Concept A (Tier 3 Rule Baseline) | `17/19 = 89.5%` | `10/15 = 66.7%` | `7/12 = 58.3%` | `10` | `0/27 = 0.0%` | N/A | N/A |
+| Concept D Templates + Verifier (offline) | `17/19 = 89.5%` | `1/15 = 6.7%` | `12/12 = 100.0%` | `4` | `12/27 = 44.4%` | `23.5` (`27/27`) | `84.2` (`27/27`) |
+| `Salamandra-2B-instruct` (raw) | `9/19 = 47.4%` | `5/15 = 33.3%` | `8/12 = 66.7%` | `5` | `0/27 = 0.0%` | `45.3` (`27/27`) | `64.1` (`10/27`) |
+| `Salamandra-2B-instruct` + Verifier | `9/19 = 47.4%` | `5/15 = 33.3%` | `11/12 = 91.7%` | `1` | `11/27 = 40.7%` | `38.4` (`27/27`) | `67.5` (`14/27`) |
+| `Qwen2.5-3B-Instruct` (raw) | `18/19 = 94.7%` | `6/15 = 40.0%` | `10/12 = 83.3%` | `2` | `0/27 = 0.0%` | `22.1` (`27/27`) | `69.8` (`18/27`) |
+| **`Qwen2.5-3B-Instruct` + Verifier + Loop (Chosen)** | **`18/19 = 94.7%`** | **`14/15 = 93.3%`** | **`11/12 = 91.7%`** | **`1`** | **`1/27 = 3.7%`** | **`22.2` (`27/27`)** | **`71.7` (`21/27`)** |
 
 ---
 
@@ -161,6 +164,7 @@ Full 27-letter public test set (`16` Andalusian screening letters + `11` BOE not
 │   ├── annotate_letters.py       # Blind two-rater CSV export + Cohen's kappa / Wilson CI
 │   ├── build_datasets.py         # Reproducible builder for public letters, stress set, & HF corpora
 │   ├── evaluate.py               # Full Final Report Sec. 3-6 benchmark runner
+│   ├── setup_local_gguf.ps1      # Standalone Windows CPU GGUF + llama-server downloader
 │   ├── setup_ollama_models.ps1   # Windows Ollama model setup helper
 │   └── setup_ollama_models.sh    # macOS/Linux Ollama model setup helper
 ├── data/

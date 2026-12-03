@@ -8,15 +8,15 @@ from src.baseline_rules import (
     TIER1_CALENDAR_RE,
     TIER2_DURATION_RE,
     TIER3_CUES_RE,
+    _MONTHS,
+    _NUM_OR_WORD,
+    _UNIT,
     extract_calendar_dates,
 )
 from src.readability import split_sentences
 from src.schemas import LLMExtraction, RuleMode, VerificationResult
 
 WORD_TO_NUM = {
-    "un": "1",
-    "uno": "1",
-    "una": "1",
     "dos": "2",
     "dues": "2",
     "tres": "3",
@@ -48,6 +48,26 @@ WORD_TO_NUM = {
     "seixanta": "60",
 }
 
+_ONE_DURATION_RE = re.compile(
+    r"\b(?:un|uno|una)\s+(?:\(\d+\)\s*)?(?:d[ií]as?|dies|mes(?:es)?|mesos|a[nñ]os?|anys?|semanas?|setmanes?|horas?|hores?)\b",
+    flags=re.IGNORECASE,
+)
+
+_HYBRID_CUES_RE = re.compile(
+    rf"\b(?:plazo\s+(?:de|m[aá]ximo\s+de)|en\s+(?:un|el)\s+plazo\s+de|"
+    rf"(?:por\s+un\s+)?per[ií]odo\s+(?:de\s+informaci[oó]n\s+p[uú]blica\s+)?de|"
+    rf"dentro\s+de|a\s+los|como\s+m[aá]ximo|antes\s+del?|hasta\s+el\s+d[ií]a|en\s+el\s+t[eé]rmino\s+de|"
+    rf"dispone\s+de|termini\s+(?:de|m[aà]xim\s+de)|dins\s+de|abans\s+del?|"
+    rf"com\s+a\s+m[aà]xim|disposeu\s+d['e])\s*(?:hasta\s+el\s+d[ií]a\s+)?"
+    rf"(?:\d{{1,2}}\s+de\s+(?:{_MONTHS})(?:\s+de\s+\d{{4}})?|{_NUM_OR_WORD}(?:\s*\([^)]+\))?\s+{_UNIT}|\d{{1,2}}[/-]\d{{1,2}}[/-]\d{{2,4}})",
+    flags=re.IGNORECASE,
+)
+
+_CONCESSION_INFO_RE = re.compile(
+    r"\b(?:plazo\s+de\s+la\s+concesi[oó]n|para\s+general\s+conocimiento)\b",
+    flags=re.IGNORECASE,
+)
+
 MONTH_CANON = {
     "enero": "01",
     "gener": "01",
@@ -76,7 +96,7 @@ MONTH_CANON = {
 
 _EXIT_PHRASES_RE = re.compile(
     r"\b(?:ha\s+finalizado\s+el\s+control\s+preventivo|finalitza\s+el\s+seguiment|"
-    r"salida\s+del\s+programa|no\s+cal\s+repetir\s+la\s+prova)\b",
+    r"no\s+cal\s+repetir\s+la\s+prova)\b",
     flags=re.IGNORECASE,
 )
 
@@ -103,12 +123,31 @@ def _extract_numeric_markers(text: str) -> set[str]:
     markers: set[str] = set()
     for d in re.findall(r"\b\d+\b", text):
         markers.add(str(int(d)))
+    if _ONE_DURATION_RE.search(text):
+        markers.add("1")
     for tok in _norm_tokens(text):
         if tok in WORD_TO_NUM:
             markers.add(WORD_TO_NUM[tok])
         if tok in MONTH_CANON:
             markers.add(f"M{MONTH_CANON[tok]}")
     return markers
+
+
+def _find_hybrid_recovery_cue(source_text: str) -> tuple[str, str] | None:
+    """Find a primary Concept A deadline cue when an LLM omits `has_deadline=True`.
+
+    Skips programme-exit sentences (Letters 13 & 14) and sentences that only
+    describe optional administrative appeals (`recurso de reposición` / `contencioso`).
+    """
+    if _EXIT_PHRASES_RE.search(source_text):
+        return None
+    for sent in split_sentences(source_text):
+        if _APPEAL_PHRASES_RE.search(sent):
+            continue
+        m = _HYBRID_CUES_RE.search(sent)
+        if m:
+            return (" ".join(m.group(0).split()), sent)
+    return None
 
 
 def _best_source_sentence(source_text: str, candidate_sentence: str, anchor_text: str = "") -> tuple[str, float]:
@@ -192,7 +231,7 @@ def verify_extraction(
 
         # 2. K7: never turn a relative deadline into an explicit calendar date
         dl_cal = TIER1_CALENDAR_RE.findall(dl_text)
-        if (extraction.deadline_type == "hard_date" or dl_cal) and not t1_src:
+        if dl_cal and not t1_src:
             flags.append("k7_computed_calendar_date")
             score = min(score, 0.15)
 
@@ -232,6 +271,13 @@ def verify_extraction(
         if rule_mode == "strict" and not (t1_src or t3_src):
             flags.append("strict_requires_tier1_or_tier3_cue")
             score = min(score, 0.45)
+        if (
+            rule_mode == "strict"
+            and not extraction.has_action
+            and _CONCESSION_INFO_RE.search(source_text)
+        ):
+            flags.append("strict_non_actionable_concession")
+            score = min(score, 0.45)
 
     # Confidence note penalty from model self-assessment
     conf_note = (extraction.confidence_note or "high").strip().lower()
@@ -242,7 +288,73 @@ def verify_extraction(
         flags.append("strict_rejects_medium_confidence")
         score = min(score, 0.50)
 
-    # Thresholds per decision rule regime (Final Report Sec. 4.3 & 5.3)
+    # Case A: LLM reports no numeric deadline -> check hybrid Concept A cue recovery
+    if not extraction.has_deadline or extraction.deadline_type in ("none", "soft_urgency"):
+        if conf_note == "low":
+            return VerificationResult(
+                decision="not_sure",
+                confidence_score=round(score, 3),
+                verified_has_deadline=False,
+                verified_deadline_type="none",
+                verified_deadline="not_sure",
+                verified_source_sentence=matched_sent,
+                flags=flags,
+                rule_mode=rule_mode,
+            )
+
+        if extraction.deadline_type != "soft_urgency" and "concept-d" not in (
+            extraction.model_name or ""
+        ):
+            recovered = _find_hybrid_recovery_cue(source_text)
+            if recovered is not None:
+                cue_text, cue_sent = recovered
+                llm_summary_markers = _extract_numeric_markers(
+                    f"{extraction.action_text} {extraction.plain_explanation}"
+                )
+                cue_markers = _extract_numeric_markers(cue_text)
+                llm_mentions_num = bool(cue_markers & llm_summary_markers)
+                llm_corroborates = llm_mentions_num or extraction.has_action
+                rec_type = (
+                    "hard_date" if TIER1_CALENDAR_RE.search(cue_text) else "relative_period"
+                )
+                if rule_mode == "permissive" or (
+                    rule_mode == "balanced" and llm_corroborates
+                ) or (rule_mode == "strict" and llm_mentions_num):
+                    return VerificationResult(
+                        decision="accepted",
+                        confidence_score=0.85 if llm_mentions_num else 0.72,
+                        verified_has_deadline=True,
+                        verified_deadline_type=rec_type,
+                        verified_deadline=cue_text,
+                        verified_source_sentence=cue_sent,
+                        flags=[*flags, "hybrid_rule_recovered"],
+                        rule_mode=rule_mode,
+                    )
+                return VerificationResult(
+                    decision="not_sure",
+                    confidence_score=0.50,
+                    verified_has_deadline=False,
+                    verified_deadline_type="none",
+                    verified_deadline="not_sure",
+                    verified_source_sentence=cue_sent,
+                    flags=[*flags, "uncorroborated_cue_recovery"],
+                    rule_mode=rule_mode,
+                )
+
+        dl_type = extraction.deadline_type if extraction.deadline_type == "soft_urgency" else "none"
+        dl_val = extraction.deadline_text if dl_type == "soft_urgency" else "none"
+        return VerificationResult(
+            decision="no_deadline",
+            confidence_score=round(max(score, 0.75), 3),
+            verified_has_deadline=False,
+            verified_deadline_type=dl_type,
+            verified_deadline=dl_val,
+            verified_source_sentence=matched_sent,
+            flags=flags,
+            rule_mode=rule_mode,
+        )
+
+    # Case B: LLM claims a numeric deadline -> apply threshold regime (Sec. 4.3 & 5.3)
     if rule_mode == "permissive":
         hard_block = any(
             f.startswith("invented_number_or_date") or f == "k7_computed_calendar_date"
@@ -259,6 +371,7 @@ def verify_extraction(
                 "appeal_only_sentence",
                 "deadline_not_in_source_sentence",
                 "strict_requires_tier1_or_tier3_cue",
+                "strict_non_actionable_concession",
                 "strict_rejects_medium_confidence",
                 "llm_low_confidence",
             )
@@ -292,26 +405,19 @@ def verify_extraction(
             rule_mode=rule_mode,
         )
 
-    if not extraction.has_deadline or extraction.deadline_type in ("none", "soft_urgency"):
-        dl_type = extraction.deadline_type if extraction.deadline_type == "soft_urgency" else "none"
-        dl_val = extraction.deadline_text if dl_type == "soft_urgency" else "none"
-        return VerificationResult(
-            decision="no_deadline",
-            confidence_score=round(score, 3),
-            verified_has_deadline=False,
-            verified_deadline_type=dl_type,
-            verified_deadline=dl_val,
-            verified_source_sentence=matched_sent,
-            flags=flags,
-            rule_mode=rule_mode,
-        )
+    clean_dl = extraction.deadline_text.strip()
+    norm_dl_type = (
+        "hard_date"
+        if TIER1_CALENDAR_RE.search(clean_dl)
+        else ("relative_period" if TIER2_DURATION_RE.search(clean_dl) else extraction.deadline_type)
+    )
 
     return VerificationResult(
         decision="accepted",
         confidence_score=round(score, 3),
         verified_has_deadline=True,
-        verified_deadline_type=extraction.deadline_type,
-        verified_deadline=extraction.deadline_text.strip(),
+        verified_deadline_type=norm_dl_type,
+        verified_deadline=clean_dl,
         verified_source_sentence=matched_sent,
         flags=flags,
         rule_mode=rule_mode,

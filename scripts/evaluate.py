@@ -28,7 +28,7 @@ from scripts.annotate_letters import wilson_interval
 from src.baseline_rules import TIER1_CALENDAR_RE, run_baseline_rules
 from src.llm_backends import LlamaServerBackend, LocalLLMBackend, OllamaBackend, extract_json_object
 from src.pipeline import _deterministic_shorten, run_llm_extraction
-from src.prompts import build_readability_messages
+from src.prompts import READABILITY_JSON_SCHEMA, build_readability_messages
 from src.readability import compute_inflesz, corpus_sari, count_words
 from src.schemas import LanguageCode, LLMExtraction, RuleMode
 from src.templates_fallback import run_template_fallback
@@ -127,7 +127,9 @@ def _run_readability_refinement(
                 action_text=extraction.action_text,
                 deadline_text=extraction.deadline_text,
             )
-            raw_r, lat_r = backend.chat(sys_r, usr_r, temperature=0.1, json_mode=True)
+            raw_r, lat_r = backend.chat(
+                sys_r, usr_r, temperature=0.1, json_mode=True, json_schema=READABILITY_JSON_SCHEMA
+            )
             extra_lat = lat_r
             refined = str(extract_json_object(raw_r).get("plain_explanation", "")).strip()
             if refined and (
@@ -202,9 +204,15 @@ def run_model_and_cache(
         print(f"[{model_tag}] Evaluating {len(simp_items)} simplification benchmark items...")
         simp_sys = (
             "Eres un experto en lectura fácil española. Simplifica el texto para una persona mayor "
-            "manteniendo todo el significado, con frases muy cortas (6 a 12 palabras) y palabras cotidianas. "
-            'Responde ÚNICAMENTE con JSON: {"simplified": "..."}'
+            "manteniendo todo el significado, con frases muy cortas (6 a 10 palabras) y palabras cotidianas. "
+            'Devuelve ÚNICAMENTE un objeto JSON con la clave "simplified".'
         )
+        simp_schema = {
+            "type": "object",
+            "properties": {"simplified": {"type": "string", "maxLength": 550}},
+            "required": ["simplified"],
+            "additionalProperties": False,
+        }
         for i, item in enumerate(simp_items, start=1):
             bid = item["id"]
             if bid in cache["simplification"] and cache["simplification"][bid].get("prediction"):
@@ -214,6 +222,7 @@ def run_model_and_cache(
                 f"Texto original:\n{item['source']}",
                 temperature=0.1,
                 json_mode=True,
+                json_schema=simp_schema,
             )
             pred = ""
             try:
@@ -491,7 +500,7 @@ def compile_report() -> None:
                     letters, caches[tag]["letters"], mode="verified_refined", rule_mode=rmode  # type: ignore[arg-type]
                 )
                 within = (
-                    met["deadline_recall"] >= 0.85
+                    met["deadline_recall"] >= 0.90
                     and met["wrong_or_invented_deadlines"] <= 1
                     and met["not_sure_rate"] <= 0.20
                 )
@@ -651,6 +660,8 @@ def compile_report() -> None:
 
 
 def main() -> int:
+    if hasattr(sys.stdout, "reconfigure"):
+        sys.stdout.reconfigure(encoding="utf-8", line_buffering=True)
     parser = argparse.ArgumentParser(description="Evaluate UnderstandingEmail systems locally.")
     parser.add_argument(
         "--run-model",

@@ -103,3 +103,21 @@ Following the **Stanford Biodesign** and **Human-Centered AI (HAI)** frameworks 
 - **Two-Pass Grounded Simplification (`src/pipeline.py`)**: First extracts structured JSON (`topic`, `action`, `deadline`, `source_sentence`, `plain_explanation`) and locks verified action/deadline facts via `verifier.py`; if the explanation exceeds 80 words or scores `< 65` INFLESZ, triggers one bounded simplification pass without altering the verified deadline.
 - **Calibrated Decision Rule (`src/verifier.py`, Final Report Sec. 5.1–5.3)**: Evaluates three threshold regimes (`permissive`, `balanced`, `strict`) trading off false/invented deadlines against `"not sure"` abstentions so the Final Report can present an empirical decision-rule table.
 - **Two-Rater Annotation & Agreement Tool (`scripts/annotate_letters.py`)**: Supports independent blind labelling by two team members and computes **exact agreement**, **Cohen's $\kappa$**, and **Wilson 95% confidence intervals** (`Sec. 3.2 & 4.2`).
+
+---
+
+## 6. Measured Local Benchmark Summary (`n=27` Public Letters + `n=10` Stress + `n=24` Simplification)
+
+Evaluated 100% locally on CPU (`llama.cpp` b12930 `Q4_K_M`, `127.0.0.1:8080`) via `scripts/evaluate.py` (full tables, Wilson 95% CIs, and per-item logs in `data/results/evaluation_summary.md` and `data/results/error_analysis.csv`):
+
+- **Chosen Hybrid System (`Qwen2.5-3B-Instruct + Verifier + Loop`, `balanced`) meets all AHCT targets simultaneously**:
+  - **Action Recall**: `18/19 = 94.7%` (target `>= 90%`)
+  - **Deadline Recall**: `14/15 = 93.3%` (target `>= 90%`; jumps from `40.0%` raw LLM and `66.7%` Concept A via bidirectional Concept A cue recovery)
+  - **No-Deadline Specificity**: `11/12 = 91.7%` (target `>= 90%`)
+  - **Wrong / Invented Deadlines**: `1` across 27 letters (target `<= 1`; `0` under `strict` threshold at `80.0%` recall)
+  - **"Not sure" Abstention Rate**: `1/27 = 3.7%` (target `<= 20%`)
+  - **Readability (`R2`)**: Mean `22.2` words (`27/27 <= 80` words) and Mean **INFLESZ `71.7`** (*bastante fácil*, target `>= 65`, up from `52.06` in the original letters)
+- **Model & Domain Comparison (`Salamandra-2B-instruct` vs `Qwen2.5-3B-Instruct`)**:
+  - On structured 9-field JSON extraction over complex administrative letters, `Salamandra-2B` (`2B` params) achieves `47.4%` action recall and `5` raw wrong/invented deadlines; adding our Verifier Gate cuts its wrong deadlines from `5` to `1` (`91.7%` specificity) while routing `40.7%` to `"Not sure"`.
+  - Conversely, on pure Spanish medical sentence simplification (`ClaraMed`, `n=12`), `Salamandra-2B` achieves higher lexical SARI (`36.60` vs `20.13`) because `Qwen2.5-3B` compresses more aggressively (`11.8` mean words, lifting `ClaraMed` INFLESZ from `31.0` to `60.4` vs Salamandra's `42.4`).
+  - On the separate harder-conditions stress set (`data/stress_test_set.json`, `is_synthetic=True`), `Qwen2.5-3B + Verifier` achieves `0` wrong/invented deadlines across all four conditions (`catalan_r4` INFLESZ `82.6`, `email_eml` INFLESZ `82.8`, `noisy_ocr` `72.4`, and `synthetic_multidate_ley39` `100%` recall).

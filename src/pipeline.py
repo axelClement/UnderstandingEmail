@@ -6,7 +6,12 @@ import re
 
 from src.baseline_rules import run_baseline_rules
 from src.llm_backends import LocalLLMBackend, extract_json_object
-from src.prompts import build_extraction_messages, build_readability_messages
+from src.prompts import (
+    EXTRACTION_JSON_SCHEMA,
+    READABILITY_JSON_SCHEMA,
+    build_extraction_messages,
+    build_readability_messages,
+)
 from src.readability import compute_inflesz, count_words, inflesz_label, split_sentences
 from src.schemas import (
     LanguageCode,
@@ -57,7 +62,9 @@ def run_llm_extraction(
 ) -> LLMExtraction:
     """Call local LLM once to extract structured fields and a plain explanation."""
     sys_p, usr_p = build_extraction_messages(text, language=language)
-    raw, latency = backend.chat(sys_p, usr_p, temperature=0.1, json_mode=True)
+    raw, latency = backend.chat(
+        sys_p, usr_p, temperature=0.1, json_mode=True, json_schema=EXTRACTION_JSON_SCHEMA
+    )
     try:
         data = extract_json_object(raw)
         dl_type = str(data.get("deadline_type", "none")).strip()
@@ -143,7 +150,9 @@ def analyze_message(
                 action_text=extraction.action_text,
                 deadline_text=ver.verified_deadline,
             )
-            raw_r, lat_r = backend.chat(sys_r, usr_r, temperature=0.1, json_mode=True)
+            raw_r, lat_r = backend.chat(
+                sys_r, usr_r, temperature=0.1, json_mode=True, json_schema=READABILITY_JSON_SCHEMA
+            )
             total_latency = round(total_latency + lat_r, 3)
             refined_obj = extract_json_object(raw_r)
             refined_txt = str(refined_obj.get("plain_explanation", "")).strip()

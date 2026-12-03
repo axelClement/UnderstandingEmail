@@ -20,10 +20,10 @@ Concept A (Tier 3 Rule Baseline),admin_02_boe_2012_11808,administrative,relative
 Concept A (Tier 3 Rule Baseline),admin_03_boe_2012_11816,administrative,none,False,none,accepted,True,plazo de un mes,True,false_deadline_on_none_item:plazo de un mes,False,False,,0,0.0
 Concept A (Tier 3 Rule Baseline),admin_04_boe_2012_11820,administrative,relative_period,True,en el plazo de quince días,accepted,True,plazo de quince días,False,,True,True,,0,0.0
 Concept A (Tier 3 Rule Baseline),admin_05_boe_2012_11824,administrative,relative_period,True,un plazo de quince días,accepted,True,plazo de quince días,False,,True,True,,0,0.0
-Concept A (Tier 3 Rule Baseline),admin_06_boe_2023_33747,administrative,hard_date,True,el día 27/11/2023 a las 11:00 horas,accepted,True,25/08/2023,True,"wrong_period:{'25', '8'}_vs_gold_{'0', '11', '27'}",True,True,,0,0.0
+Concept A (Tier 3 Rule Baseline),admin_06_boe_2023_33747,administrative,hard_date,True,el día 27/11/2023 a las 11:00 horas,accepted,True,25/08/2023,True,"wrong_period:{'8', '25'}_vs_gold_{'27', '11', '0'}",True,True,,0,0.0
 Concept A (Tier 3 Rule Baseline),admin_07_boe_2024_21744,administrative,none,False,none,accepted,True,5 de junio de 2024,True,false_deadline_on_none_item:5 de junio de 2024,False,False,,0,0.0
 Concept A (Tier 3 Rule Baseline),admin_08_boe_2024_21745,administrative,relative_period,True,plazo de 15 (quince) días hábiles,accepted,True,12 de mayo de 2024,True,k7_computed_calendar_date,True,False,,0,0.0
-Concept A (Tier 3 Rule Baseline),admin_09_boe_2024_21750,administrative,hard_date,True,"1 de julio de 2024 (Biota), 2 al 10 de julio de 2024 (Ejea de los Caballeros), 11 de julio de 2024 (Sádaba)",accepted,True,5 de diciembre de 2009,True,"wrong_period:{'M12', '5'}_vs_gold_{'1', '10', '2', '11', 'M07'}",True,False,,0,0.0
+Concept A (Tier 3 Rule Baseline),admin_09_boe_2024_21750,administrative,hard_date,True,"1 de julio de 2024 (Biota), 2 al 10 de julio de 2024 (Ejea de los Caballeros), 11 de julio de 2024 (Sádaba)",accepted,True,5 de diciembre de 2009,True,"wrong_period:{'M12', '5'}_vs_gold_{'10', '1', '2', '11', 'M07'}",True,False,,0,0.0
 Concept A (Tier 3 Rule Baseline),admin_10_boe_2024_21760,administrative,none,False,none,accepted,True,7 de junio de 2024,True,false_deadline_on_none_item:7 de junio de 2024,False,False,,0,0.0
 Concept A (Tier 3 Rule Baseline),admin_11_boe_2025_4596,administrative,relative_period,True,quince días hábiles a partir del día siguiente a la publicación,accepted,True,15 de febrero del 2022,True,k7_computed_calendar_date,True,True,,0,0.0
 Concept D Templates + Verifier (offline fallback),health_01,health,none,False,none,no_deadline,False,none,False,,True,True,,24,84.62
@@ -47,9 +47,117 @@ Concept D Templates + Verifier (offline fallback),admin_02_boe_2012_11808,admini
 Concept D Templates + Verifier (offline fallback),admin_03_boe_2012_11816,administrative,none,False,none,not_sure,False,not_sure,False,,False,False,llm_low_confidence,24,84.62
 Concept D Templates + Verifier (offline fallback),admin_04_boe_2012_11820,administrative,relative_period,True,en el plazo de quince días,not_sure,False,not_sure,False,,True,True,llm_low_confidence,24,84.62
 Concept D Templates + Verifier (offline fallback),admin_05_boe_2012_11824,administrative,relative_period,True,un plazo de quince días,not_sure,False,not_sure,False,,True,True,llm_low_confidence,24,84.62
-Concept D Templates + Verifier (offline fallback),admin_06_boe_2023_33747,administrative,hard_date,True,el día 27/11/2023 a las 11:00 horas,accepted,True,25/08/2023,True,"wrong_period:{'25', '8'}_vs_gold_{'0', '11', '27'}",True,True,,17,80.24
+Concept D Templates + Verifier (offline fallback),admin_06_boe_2023_33747,administrative,hard_date,True,el día 27/11/2023 a las 11:00 horas,accepted,True,25/08/2023,True,"wrong_period:{'8', '25'}_vs_gold_{'27', '11', '0'}",True,True,,17,80.24
 Concept D Templates + Verifier (offline fallback),admin_07_boe_2024_21744,administrative,none,False,none,not_sure,False,not_sure,False,,False,False,llm_low_confidence,24,84.62
 Concept D Templates + Verifier (offline fallback),admin_08_boe_2024_21745,administrative,relative_period,True,plazo de 15 (quince) días hábiles,not_sure,False,not_sure,False,,True,False,llm_low_confidence,24,84.62
-Concept D Templates + Verifier (offline fallback),admin_09_boe_2024_21750,administrative,hard_date,True,"1 de julio de 2024 (Biota), 2 al 10 de julio de 2024 (Ejea de los Caballeros), 11 de julio de 2024 (Sádaba)",accepted,True,5 de diciembre de 2009,True,"wrong_period:{'M12', '5'}_vs_gold_{'1', '10', '2', '11', 'M07'}",True,True,,17,80.24
+Concept D Templates + Verifier (offline fallback),admin_09_boe_2024_21750,administrative,hard_date,True,"1 de julio de 2024 (Biota), 2 al 10 de julio de 2024 (Ejea de los Caballeros), 11 de julio de 2024 (Sádaba)",accepted,True,5 de diciembre de 2009,True,"wrong_period:{'M12', '5'}_vs_gold_{'10', '1', '2', '11', 'M07'}",True,True,,17,80.24
 Concept D Templates + Verifier (offline fallback),admin_10_boe_2024_21760,administrative,none,False,none,not_sure,False,not_sure,False,,False,False,llm_low_confidence,24,84.62
 Concept D Templates + Verifier (offline fallback),admin_11_boe_2025_4596,administrative,relative_period,True,quince días hábiles a partir del día siguiente a la publicación,accepted,True,15 de febrero del 2022,True,k7_computed_calendar_date,True,True,,17,80.24
+Salamandra-2B-instruct (raw),health_01,health,none,False,none,no_deadline,False,none,False,,True,True,unverified,59,67.52
+Salamandra-2B-instruct (raw),health_02,health,relative_period,True,como máximo tres días en la nevera si no se entrega inmediatamente,no_deadline,False,none,False,,True,True,unverified,18,64.24
+Salamandra-2B-instruct (raw),health_03,health,none,False,none,no_deadline,False,none,False,,True,True,unverified,55,60.4
+Salamandra-2B-instruct (raw),health_04,health,none,False,none,no_deadline,False,none,False,,True,False,unverified,13,78.82
+Salamandra-2B-instruct (raw),health_05,health,relative_period,True,cada dos años (le volverán a contactar dentro de dos años),accepted,True,dentro de dos años,False,,False,False,unverified,29,61.83
+Salamandra-2B-instruct (raw),health_06,health,relative_period,True,como máximo tres días en la nevera si no se entrega inmediatamente,no_deadline,False,none,False,,True,False,unverified,54,62.16
+Salamandra-2B-instruct (raw),health_07,health,none,False,none,no_deadline,False,none,False,,True,True,unverified,13,54.86
+Salamandra-2B-instruct (raw),health_08,health,soft_urgency,False,cuanto antes (sin fecha fija),no_deadline,False,none,False,,True,False,unverified,7,57.44
+Salamandra-2B-instruct (raw),health_09,health,soft_urgency,False,cuanto antes (sin fecha fija),accepted,True,"Si no ha acudido a la cita con su médico para realizarse una colonoscopia, le recordamos la importancia de hacerlo lo. L",True,"false_deadline_on_none_item:Si no ha acudido a la cita con su médico para realizarse una colonoscopia, le recordamos la importancia de hacerlo lo. L",True,True,unverified,26,68.22
+Salamandra-2B-instruct (raw),health_10,health,relative_period,True,a los diez años (le contactarán dentro de diez años),accepted,True,dentro de diez años,False,,False,False,unverified,66,60.24
+Salamandra-2B-instruct (raw),health_11,health,relative_period,True,dentro de 5 años (seguimiento con prueba de heces),no_deadline,False,none,False,,False,True,unverified,67,46.86
+Salamandra-2B-instruct (raw),health_12,health,relative_period,True,dentro de 3 años (nueva colonoscopia),no_deadline,False,none,False,,True,False,unverified,15,77.14
+Salamandra-2B-instruct (raw),health_13,health,none,False,none,accepted,True,Dentro de dos años,True,false_deadline_on_none_item:Dentro de dos años,False,False,unverified,75,73.02
+Salamandra-2B-instruct (raw),health_14,health,none,False,none,accepted,True,dentro de diez días,True,false_deadline_on_none_item:dentro de diez días,False,False,unverified,73,65.59
+Salamandra-2B-instruct (raw),health_15,health,relative_period,True,a los cinco años de este resultado,no_deadline,False,none,False,,True,True,unverified,45,60.24
+Salamandra-2B-instruct (raw),health_16,health,none,False,none,no_deadline,False,none,False,,True,True,unverified,66,53.96
+Salamandra-2B-instruct (raw),admin_01_boe_2012_11817,administrative,relative_period,True,en un plazo de diez días,accepted,True,En un plazo de diez días,False,,True,False,unverified,67,52.07
+Salamandra-2B-instruct (raw),admin_02_boe_2012_11808,administrative,relative_period,True,hasta el día 20 del mes siguiente (si se publica del 1 al 15/16) o hasta el día 5 del segundo mes siguiente (si se publica del 16 al fin de mes),no_deadline,False,none,False,,True,False,unverified,38,89.47
+Salamandra-2B-instruct (raw),admin_03_boe_2012_11816,administrative,none,False,none,no_deadline,False,none,False,,False,False,unverified,65,44.4
+Salamandra-2B-instruct (raw),admin_04_boe_2012_11820,administrative,relative_period,True,en el plazo de quince días,no_deadline,False,none,False,,True,False,unverified,16,62.35
+Salamandra-2B-instruct (raw),admin_05_boe_2012_11824,administrative,relative_period,True,un plazo de quince días,accepted,True,20/11/2026,True,"invented_tokens:['20', '2026']",True,False,unverified,67,61.96
+Salamandra-2B-instruct (raw),admin_06_boe_2023_33747,administrative,hard_date,True,el día 27/11/2023 a las 11:00 horas,no_deadline,False,none,False,,True,True,unverified,77,68.78
+Salamandra-2B-instruct (raw),admin_07_boe_2024_21744,administrative,none,False,none,accepted,True,20/11/2026,True,false_deadline_on_none_item:20/11/2026,False,False,unverified,64,75.18
+Salamandra-2B-instruct (raw),admin_08_boe_2024_21745,administrative,relative_period,True,plazo de 15 (quince) días hábiles,accepted,True,Cuanto antes (sin fecha fija),False,,True,False,unverified,25,57.28
+Salamandra-2B-instruct (raw),admin_09_boe_2024_21750,administrative,hard_date,True,"1 de julio de 2024 (Biota), 2 al 10 de julio de 2024 (Ejea de los Caballeros), 11 de julio de 2024 (Sádaba)",no_deadline,False,none,False,,True,True,unverified,71,61.28
+Salamandra-2B-instruct (raw),admin_10_boe_2024_21760,administrative,none,False,none,no_deadline,False,none,False,,False,True,unverified,28,87.95
+Salamandra-2B-instruct (raw),admin_11_boe_2025_4596,administrative,relative_period,True,quince días hábiles a partir del día siguiente a la publicación,accepted,True,Cuanto antes (sin fecha fija),False,,True,False,unverified,25,57.28
+Salamandra-2B-instruct + Verifier (balanced),health_01,health,none,False,none,no_deadline,False,none,False,,True,True,,59,67.52
+Salamandra-2B-instruct + Verifier (balanced),health_02,health,relative_period,True,como máximo tres días en la nevera si no se entrega inmediatamente,accepted,True,como máximo tres días,False,,True,True,hybrid_rule_recovered,39,75.52
+Salamandra-2B-instruct + Verifier (balanced),health_03,health,none,False,none,no_deadline,False,none,False,,True,True,,5,64.78
+Salamandra-2B-instruct + Verifier (balanced),health_04,health,none,False,none,not_sure,False,not_sure,False,,True,False,llm_low_confidence,13,78.82
+Salamandra-2B-instruct + Verifier (balanced),health_05,health,relative_period,True,cada dos años (le volverán a contactar dentro de dos años),not_sure,False,not_sure,False,,False,False,low_grounding_score,10,103.39
+Salamandra-2B-instruct + Verifier (balanced),health_06,health,relative_period,True,como máximo tres días en la nevera si no se entrega inmediatamente,not_sure,False,not_sure,False,,True,False,uncorroborated_cue_recovery,5,64.78
+Salamandra-2B-instruct + Verifier (balanced),health_07,health,none,False,none,no_deadline,False,none,False,,True,True,,26,57.28
+Salamandra-2B-instruct + Verifier (balanced),health_08,health,soft_urgency,False,cuanto antes (sin fecha fija),no_deadline,False,none,False,,True,False,,9,31.71
+Salamandra-2B-instruct + Verifier (balanced),health_09,health,soft_urgency,False,cuanto antes (sin fecha fija),not_sure,False,not_sure,False,,True,True,low_grounding_score,26,68.22
+Salamandra-2B-instruct + Verifier (balanced),health_10,health,relative_period,True,a los diez años (le contactarán dentro de diez años),not_sure,False,not_sure,False,,False,False,low_grounding_score,62,59.56
+Salamandra-2B-instruct + Verifier (balanced),health_11,health,relative_period,True,dentro de 5 años (seguimiento con prueba de heces),accepted,True,dentro de 5 años,False,,False,True,hybrid_rule_recovered,40,63.8
+Salamandra-2B-instruct + Verifier (balanced),health_12,health,relative_period,True,dentro de 3 años (nueva colonoscopia),not_sure,False,not_sure,False,,True,False,uncorroborated_cue_recovery,15,77.14
+Salamandra-2B-instruct + Verifier (balanced),health_13,health,none,False,none,not_sure,False,not_sure,False,,False,False,exit_programme_trap,75,73.02
+Salamandra-2B-instruct + Verifier (balanced),health_14,health,none,False,none,accepted,True,dentro de diez días,True,false_deadline_on_none_item:dentro de diez días,False,False,,73,65.59
+Salamandra-2B-instruct + Verifier (balanced),health_15,health,relative_period,True,a los cinco años de este resultado,accepted,True,a los cinco años,False,,True,True,hybrid_rule_recovered,3,79.24
+Salamandra-2B-instruct + Verifier (balanced),health_16,health,none,False,none,no_deadline,False,none,False,,True,True,,66,57.74
+Salamandra-2B-instruct + Verifier (balanced),admin_01_boe_2012_11817,administrative,relative_period,True,en un plazo de diez días,accepted,True,En un plazo de diez días,False,,True,False,,64,53.71
+Salamandra-2B-instruct + Verifier (balanced),admin_02_boe_2012_11808,administrative,relative_period,True,hasta el día 20 del mes siguiente (si se publica del 1 al 15/16) o hasta el día 5 del segundo mes siguiente (si se publica del 16 al fin de mes),no_deadline,False,none,False,,True,False,,38,89.47
+Salamandra-2B-instruct + Verifier (balanced),admin_03_boe_2012_11816,administrative,none,False,none,no_deadline,False,none,False,,False,False,,65,44.4
+Salamandra-2B-instruct + Verifier (balanced),admin_04_boe_2012_11820,administrative,relative_period,True,en el plazo de quince días,accepted,True,en el plazo de quince días,False,,True,False,hybrid_rule_recovered,55,51.34
+Salamandra-2B-instruct + Verifier (balanced),admin_05_boe_2012_11824,administrative,relative_period,True,un plazo de quince días,not_sure,False,not_sure,False,,True,False,"invented_number_or_date:20,2026;k7_computed_calendar_date",67,61.96
+Salamandra-2B-instruct + Verifier (balanced),admin_06_boe_2023_33747,administrative,hard_date,True,el día 27/11/2023 a las 11:00 horas,no_deadline,False,none,False,,True,True,,77,68.78
+Salamandra-2B-instruct + Verifier (balanced),admin_07_boe_2024_21744,administrative,none,False,none,not_sure,False,not_sure,False,,False,False,"invented_number_or_date:11,20,2026;deadline_not_in_source_sentence",64,75.18
+Salamandra-2B-instruct + Verifier (balanced),admin_08_boe_2024_21745,administrative,relative_period,True,plazo de 15 (quince) días hábiles,not_sure,False,not_sure,False,,True,False,low_grounding_score,5,64.78
+Salamandra-2B-instruct + Verifier (balanced),admin_09_boe_2024_21750,administrative,hard_date,True,"1 de julio de 2024 (Biota), 2 al 10 de julio de 2024 (Ejea de los Caballeros), 11 de julio de 2024 (Sádaba)",no_deadline,False,none,False,,True,True,,44,71.62
+Salamandra-2B-instruct + Verifier (balanced),admin_10_boe_2024_21760,administrative,none,False,none,no_deadline,False,none,False,,False,True,,28,87.95
+Salamandra-2B-instruct + Verifier (balanced),admin_11_boe_2025_4596,administrative,relative_period,True,quince días hábiles a partir del día siguiente a la publicación,not_sure,False,not_sure,False,,True,False,low_grounding_score,5,64.78
+Qwen2.5-3B-Instruct (raw),health_01,health,none,False,none,no_deadline,False,none,False,,True,True,unverified,25,73.91
+Qwen2.5-3B-Instruct (raw),health_02,health,relative_period,True,como máximo tres días en la nevera si no se entrega inmediatamente,no_deadline,False,none,False,,True,True,unverified,42,74.71
+Qwen2.5-3B-Instruct (raw),health_03,health,none,False,none,no_deadline,False,none,False,,True,True,unverified,16,70.35
+Qwen2.5-3B-Instruct (raw),health_04,health,none,False,none,no_deadline,False,none,False,,True,True,unverified,25,88.86
+Qwen2.5-3B-Instruct (raw),health_05,health,relative_period,True,cada dos años (le volverán a contactar dentro de dos años),accepted,True,dentro de dos años,False,,False,False,unverified,26,73.34
+Qwen2.5-3B-Instruct (raw),health_06,health,relative_period,True,como máximo tres días en la nevera si no se entrega inmediatamente,no_deadline,False,none,False,,True,True,unverified,17,70.08
+Qwen2.5-3B-Instruct (raw),health_07,health,none,False,none,no_deadline,False,none,False,,True,True,unverified,20,61.67
+Qwen2.5-3B-Instruct (raw),health_08,health,soft_urgency,False,cuanto antes (sin fecha fija),no_deadline,False,none,False,,True,True,unverified,18,69.78
+Qwen2.5-3B-Instruct (raw),health_09,health,soft_urgency,False,cuanto antes (sin fecha fija),no_deadline,False,none,False,,True,True,unverified,16,58.67
+Qwen2.5-3B-Instruct (raw),health_10,health,relative_period,True,a los diez años (le contactarán dentro de diez años),no_deadline,False,none,False,,False,True,unverified,28,73.02
+Qwen2.5-3B-Instruct (raw),health_11,health,relative_period,True,dentro de 5 años (seguimiento con prueba de heces),no_deadline,False,none,False,,False,True,unverified,25,83.87
+Qwen2.5-3B-Instruct (raw),health_12,health,relative_period,True,dentro de 3 años (nueva colonoscopia),no_deadline,False,none,False,,True,True,unverified,13,56.57
+Qwen2.5-3B-Instruct (raw),health_13,health,none,False,none,accepted,True,dentro de dos años,True,false_deadline_on_none_item:dentro de dos años,False,False,unverified,27,80.16
+Qwen2.5-3B-Instruct (raw),health_14,health,none,False,none,no_deadline,False,none,False,,False,False,unverified,27,77.85
+Qwen2.5-3B-Instruct (raw),health_15,health,relative_period,True,a los cinco años de este resultado,no_deadline,False,none,False,,True,True,unverified,19,82.46
+Qwen2.5-3B-Instruct (raw),health_16,health,none,False,none,no_deadline,False,none,False,,True,True,unverified,29,53.51
+Qwen2.5-3B-Instruct (raw),admin_01_boe_2012_11817,administrative,relative_period,True,en un plazo de diez días,accepted,True,diez días,False,,True,True,unverified,30,57.54
+Qwen2.5-3B-Instruct (raw),admin_02_boe_2012_11808,administrative,relative_period,True,hasta el día 20 del mes siguiente (si se publica del 1 al 15/16) o hasta el día 5 del segundo mes siguiente (si se publica del 16 al fin de mes),accepted,True,"El plazo para el ingreso es hasta el día 5 del segundo mes posterior a la publicación de la notificación, o el inmediato",False,,True,True,unverified,21,56.91
+Qwen2.5-3B-Instruct (raw),admin_03_boe_2012_11816,administrative,none,False,none,no_deadline,False,none,False,,False,True,unverified,36,70.24
+Qwen2.5-3B-Instruct (raw),admin_04_boe_2012_11820,administrative,relative_period,True,en el plazo de quince días,accepted,True,en un plazo de quince días,False,,True,True,unverified,21,63.37
+Qwen2.5-3B-Instruct (raw),admin_05_boe_2012_11824,administrative,relative_period,True,un plazo de quince días,no_deadline,False,none,False,,True,True,unverified,16,74.24
+Qwen2.5-3B-Instruct (raw),admin_06_boe_2023_33747,administrative,hard_date,True,el día 27/11/2023 a las 11:00 horas,accepted,True,el día 27/11/2023 a las 11:00 horas,False,,True,False,unverified,19,75.91
+Qwen2.5-3B-Instruct (raw),admin_07_boe_2024_21744,administrative,none,False,none,accepted,True,El plazo termina en marzo de 2030.,True,false_deadline_on_none_item:El plazo termina en marzo de 2030.,False,False,unverified,20,87.82
+Qwen2.5-3B-Instruct (raw),admin_08_boe_2024_21745,administrative,relative_period,True,plazo de 15 (quince) días hábiles,accepted,True,en un plazo de 15 días hábiles,False,,True,True,unverified,18,58.25
+Qwen2.5-3B-Instruct (raw),admin_09_boe_2024_21750,administrative,hard_date,True,"1 de julio de 2024 (Biota), 2 al 10 de julio de 2024 (Ejea de los Caballeros), 11 de julio de 2024 (Sádaba)",no_deadline,False,none,False,,True,True,unverified,11,71.08
+Qwen2.5-3B-Instruct (raw),admin_10_boe_2024_21760,administrative,none,False,none,no_deadline,False,none,False,,False,False,unverified,16,78.13
+Qwen2.5-3B-Instruct (raw),admin_11_boe_2025_4596,administrative,relative_period,True,quince días hábiles a partir del día siguiente a la publicación,no_deadline,False,none,False,,True,True,unverified,16,41.86
+Qwen2.5-3B-Instruct + Verifier + Loop (chosen),health_01,health,none,False,none,no_deadline,False,none,False,,True,True,,25,73.91
+Qwen2.5-3B-Instruct + Verifier + Loop (chosen),health_02,health,relative_period,True,como máximo tres días en la nevera si no se entrega inmediatamente,accepted,True,como máximo tres días,False,,True,True,hybrid_rule_recovered,42,74.71
+Qwen2.5-3B-Instruct + Verifier + Loop (chosen),health_03,health,none,False,none,no_deadline,False,none,False,,True,True,,16,70.35
+Qwen2.5-3B-Instruct + Verifier + Loop (chosen),health_04,health,none,False,none,no_deadline,False,none,False,,True,True,,25,88.86
+Qwen2.5-3B-Instruct + Verifier + Loop (chosen),health_05,health,relative_period,True,cada dos años (le volverán a contactar dentro de dos años),accepted,True,dentro de dos años,False,,False,False,,26,73.34
+Qwen2.5-3B-Instruct + Verifier + Loop (chosen),health_06,health,relative_period,True,como máximo tres días en la nevera si no se entrega inmediatamente,accepted,True,como máximo tres días,False,,True,True,hybrid_rule_recovered,17,70.08
+Qwen2.5-3B-Instruct + Verifier + Loop (chosen),health_07,health,none,False,none,no_deadline,False,none,False,,True,True,,15,49.82
+Qwen2.5-3B-Instruct + Verifier + Loop (chosen),health_08,health,soft_urgency,False,cuanto antes (sin fecha fija),no_deadline,False,none,False,,True,True,,18,69.78
+Qwen2.5-3B-Instruct + Verifier + Loop (chosen),health_09,health,soft_urgency,False,cuanto antes (sin fecha fija),no_deadline,False,none,False,,True,True,,15,60.63
+Qwen2.5-3B-Instruct + Verifier + Loop (chosen),health_10,health,relative_period,True,a los diez años (le contactarán dentro de diez años),accepted,True,a los diez años,False,,False,True,hybrid_rule_recovered,28,73.02
+Qwen2.5-3B-Instruct + Verifier + Loop (chosen),health_11,health,relative_period,True,dentro de 5 años (seguimiento con prueba de heces),accepted,True,dentro de 5 años,False,,False,True,hybrid_rule_recovered,25,83.87
+Qwen2.5-3B-Instruct + Verifier + Loop (chosen),health_12,health,relative_period,True,dentro de 3 años (nueva colonoscopia),accepted,True,dentro de 3 años,False,,True,True,hybrid_rule_recovered,11,67.25
+Qwen2.5-3B-Instruct + Verifier + Loop (chosen),health_13,health,none,False,none,not_sure,False,not_sure,False,,False,False,exit_programme_trap,27,80.16
+Qwen2.5-3B-Instruct + Verifier + Loop (chosen),health_14,health,none,False,none,no_deadline,False,none,False,,False,False,,27,77.85
+Qwen2.5-3B-Instruct + Verifier + Loop (chosen),health_15,health,relative_period,True,a los cinco años de este resultado,accepted,True,a los cinco años,False,,True,True,hybrid_rule_recovered,19,82.46
+Qwen2.5-3B-Instruct + Verifier + Loop (chosen),health_16,health,none,False,none,no_deadline,False,none,False,,True,True,,25,63.94
+Qwen2.5-3B-Instruct + Verifier + Loop (chosen),admin_01_boe_2012_11817,administrative,relative_period,True,en un plazo de diez días,accepted,True,diez días,False,,True,True,,29,57.33
+Qwen2.5-3B-Instruct + Verifier + Loop (chosen),admin_02_boe_2012_11808,administrative,relative_period,True,hasta el día 20 del mes siguiente (si se publica del 1 al 15/16) o hasta el día 5 del segundo mes siguiente (si se publica del 16 al fin de mes),accepted,True,"El plazo para el ingreso es hasta el día 5 del segundo mes posterior a la publicación de la notificación, o el inmediato",False,,True,True,,22,83.4
+Qwen2.5-3B-Instruct + Verifier + Loop (chosen),admin_03_boe_2012_11816,administrative,none,False,none,no_deadline,False,none,False,,False,True,,36,70.24
+Qwen2.5-3B-Instruct + Verifier + Loop (chosen),admin_04_boe_2012_11820,administrative,relative_period,True,en el plazo de quince días,accepted,True,en un plazo de quince días,False,,True,True,,17,65.58
+Qwen2.5-3B-Instruct + Verifier + Loop (chosen),admin_05_boe_2012_11824,administrative,relative_period,True,un plazo de quince días,accepted,True,plazo de quince días,False,,True,True,hybrid_rule_recovered,16,74.24
+Qwen2.5-3B-Instruct + Verifier + Loop (chosen),admin_06_boe_2023_33747,administrative,hard_date,True,el día 27/11/2023 a las 11:00 horas,accepted,True,el día 27/11/2023 a las 11:00 horas,False,,True,False,,19,75.91
+Qwen2.5-3B-Instruct + Verifier + Loop (chosen),admin_07_boe_2024_21744,administrative,none,False,none,accepted,True,El plazo termina en marzo de 2030.,True,false_deadline_on_none_item:El plazo termina en marzo de 2030.,False,False,,20,87.82
+Qwen2.5-3B-Instruct + Verifier + Loop (chosen),admin_08_boe_2024_21745,administrative,relative_period,True,plazo de 15 (quince) días hábiles,accepted,True,en un plazo de 15 días hábiles,False,,True,True,,38,63.05
+Qwen2.5-3B-Instruct + Verifier + Loop (chosen),admin_09_boe_2024_21750,administrative,hard_date,True,"1 de julio de 2024 (Biota), 2 al 10 de julio de 2024 (Ejea de los Caballeros), 11 de julio de 2024 (Sádaba)",no_deadline,False,none,False,,True,True,,11,71.08
+Qwen2.5-3B-Instruct + Verifier + Loop (chosen),admin_10_boe_2024_21760,administrative,none,False,none,no_deadline,False,none,False,,False,False,,16,78.13
+Qwen2.5-3B-Instruct + Verifier + Loop (chosen),admin_11_boe_2025_4596,administrative,relative_period,True,quince días hábiles a partir del día siguiente a la publicación,accepted,True,período de información pública de quince días hábiles,False,,True,True,hybrid_rule_recovered,15,48.17

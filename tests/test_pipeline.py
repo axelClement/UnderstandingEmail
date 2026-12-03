@@ -181,18 +181,54 @@ def test_verifier_blocks_invented_dates_k7_and_traps() -> None:
     assert res_exit.decision == "not_sure"
     assert "exit_programme_trap" in res_exit.flags
 
-    # 5. Clean valid relative extraction passes
+    # 5. Clean valid relative extraction passes (even with indefinite article "un plazo")
+    src_el_plazo = (
+        "Se notifica a los interesados para que en el plazo de quince días formulen alegaciones."
+    )
     ext_ok = LLMExtraction(
         has_action=True,
-        action_text="Entregar los documentos que faltan.",
+        action_text="Presentar alegaciones.",
         has_deadline=True,
         deadline_type="relative_period",
-        deadline_text="en un plazo de diez días",
-        source_sentence="Se notifica a los interesados para que en un plazo de diez días subsanen la falta.",
+        deadline_text="en un plazo de quince días",
+        source_sentence=src_el_plazo,
     )
-    res_ok = verify_extraction(src_rel, ext_ok, rule_mode="balanced")
+    res_ok = verify_extraction(src_el_plazo, ext_ok, rule_mode="balanced")
     assert res_ok.decision == "accepted"
     assert res_ok.verified_has_deadline is True
+
+    # 6. Hybrid cue recovery rescues missed LLM deadline flag while skipping appeal-only letters
+    ext_missed_dl = LLMExtraction(
+        has_action=True,
+        action_text="Presentar alegaciones en quince días.",
+        plain_explanation="Tiene quince días para presentar escritos.",
+        has_deadline=False,
+        deadline_type="none",
+        deadline_text="none",
+        source_sentence=src_el_plazo,
+        model_name="qwen2.5-3b",
+    )
+    res_rec = verify_extraction(src_el_plazo, ext_missed_dl, rule_mode="balanced")
+    assert res_rec.decision == "accepted"
+    assert res_rec.verified_has_deadline is True
+    assert "hybrid_rule_recovered" in res_rec.flags
+
+    src_only_appeal = (
+        "Se acuerda el archivo del expediente. "
+        "Contra esta resolución podrá presentar recurso de reposición en el plazo de un mes."
+    )
+    ext_no_dl = LLMExtraction(
+        has_action=False,
+        action_text="No necesita hacer nada ahora.",
+        has_deadline=False,
+        deadline_type="none",
+        deadline_text="none",
+        source_sentence=src_only_appeal,
+        model_name="qwen2.5-3b",
+    )
+    res_no_appeal_fp = verify_extraction(src_only_appeal, ext_no_dl, rule_mode="balanced")
+    assert res_no_appeal_fp.decision == "no_deadline"
+    assert res_no_appeal_fp.verified_has_deadline is False
 
 
 def test_offline_pipeline_es_and_ca() -> None:
@@ -220,7 +256,14 @@ def test_llm_pipeline_with_readability_loop_and_eval_scoring() -> None:
             super().__init__(base_url="http://127.0.0.1:11434", model_name="mock-qwen")
             self.calls = 0
 
-        def chat(self, system_prompt: str, user_prompt: str, temperature: float = 0.1, json_mode: bool = True):
+        def chat(
+            self,
+            system_prompt: str,
+            user_prompt: str,
+            temperature: float = 0.1,
+            json_mode: bool = True,
+            json_schema: object = None,
+        ):
             self.calls += 1
             # Pass 1: initial extraction has dense bureaucratic prose (INFLESZ < 65) to trigger loop
             if self.calls == 1:

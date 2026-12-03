@@ -59,14 +59,14 @@ def extract_json_object(raw_text: str) -> dict[str, Any]:
         if start != -1 and end != -1 and end > start:
             cleaned = cleaned[start : end + 1]
 
-    # Try strict JSON parse first, then clean trailing commas
+    # Allow unescaped newlines/control chars inside strings (common in 2B-3B GGUF outputs)
     try:
-        obj = json.loads(cleaned)
+        obj = json.loads(cleaned, strict=False)
         if isinstance(obj, dict):
             return obj
     except json.JSONDecodeError:
         no_trailing = re.sub(r",\s*([}\]])", r"\1", cleaned)
-        obj = json.loads(no_trailing)
+        obj = json.loads(no_trailing, strict=False)
         if isinstance(obj, dict):
             return obj
     raise ValueError(f"Expected JSON object in LLM output, got: {raw_text[:200]}")
@@ -89,7 +89,12 @@ class LocalLLMBackend:
         return []
 
     def chat(
-        self, system_prompt: str, user_prompt: str, temperature: float = 0.1, json_mode: bool = True
+        self,
+        system_prompt: str,
+        user_prompt: str,
+        temperature: float = 0.1,
+        json_mode: bool = True,
+        json_schema: dict[str, Any] | None = None,
     ) -> tuple[str, float]:
         raise NotImplementedError
 
@@ -124,7 +129,12 @@ class OllamaBackend(LocalLLMBackend):
             return False
 
     def chat(
-        self, system_prompt: str, user_prompt: str, temperature: float = 0.1, json_mode: bool = True
+        self,
+        system_prompt: str,
+        user_prompt: str,
+        temperature: float = 0.1,
+        json_mode: bool = True,
+        json_schema: dict[str, Any] | None = None,
     ) -> tuple[str, float]:
         assert_loopback_url(self.base_url)
         payload: dict[str, Any] = {
@@ -134,9 +144,11 @@ class OllamaBackend(LocalLLMBackend):
                 {"role": "system", "content": system_prompt},
                 {"role": "user", "content": user_prompt},
             ],
-            "options": {"temperature": temperature, "num_predict": 500},
+            "options": {"temperature": temperature, "repeat_penalty": 1.15, "num_predict": 700},
         }
-        if json_mode:
+        if json_schema is not None:
+            payload["format"] = json_schema
+        elif json_mode:
             payload["format"] = "json"
         t0 = time.perf_counter()
         resp = requests.post(
@@ -144,6 +156,13 @@ class OllamaBackend(LocalLLMBackend):
             json=payload,
             timeout=self.timeout,
         )
+        if resp.status_code == 400 and json_schema is not None:
+            payload["format"] = "json"
+            resp = requests.post(
+                f"{self.base_url}/api/chat",
+                json=payload,
+                timeout=self.timeout,
+            )
         resp.raise_for_status()
         elapsed = round(time.perf_counter() - t0, 3)
         content = resp.json().get("message", {}).get("content", "")
@@ -159,7 +178,7 @@ class LlamaServerBackend(LocalLLMBackend):
         self,
         base_url: str = "http://127.0.0.1:8080",
         model_name: str = "local-gguf",
-        timeout: int = 120,
+        timeout: int = 180,
     ) -> None:
         super().__init__(base_url=base_url, model_name=model_name, timeout=timeout)
 
@@ -182,7 +201,12 @@ class LlamaServerBackend(LocalLLMBackend):
             return []
 
     def chat(
-        self, system_prompt: str, user_prompt: str, temperature: float = 0.1, json_mode: bool = True
+        self,
+        system_prompt: str,
+        user_prompt: str,
+        temperature: float = 0.1,
+        json_mode: bool = True,
+        json_schema: dict[str, Any] | None = None,
     ) -> tuple[str, float]:
         assert_loopback_url(self.base_url)
         payload: dict[str, Any] = {
@@ -192,9 +216,16 @@ class LlamaServerBackend(LocalLLMBackend):
                 {"role": "user", "content": user_prompt},
             ],
             "temperature": temperature,
-            "max_tokens": 500,
+            "repeat_penalty": 1.15,
+            "max_tokens": 700,
+            "stop": ["<|im_end|>", "</s>", "<|endoftext|>"],
         }
-        if json_mode:
+        if json_schema is not None:
+            payload["response_format"] = {
+                "type": "json_schema",
+                "json_schema": {"name": "response", "strict": True, "schema": json_schema},
+            }
+        elif json_mode:
             payload["response_format"] = {"type": "json_object"}
         t0 = time.perf_counter()
         resp = requests.post(
@@ -202,8 +233,15 @@ class LlamaServerBackend(LocalLLMBackend):
             json=payload,
             timeout=self.timeout,
         )
-        # Some GGUF templates/servers reject json_object response_format; retry cleanly without it
-        if resp.status_code == 400 and json_mode:
+        # Fallback if a server rejects json_schema or json_object
+        if resp.status_code == 400 and json_schema is not None and json_mode:
+            payload["response_format"] = {"type": "json_object"}
+            resp = requests.post(
+                f"{self.base_url}/v1/chat/completions",
+                json=payload,
+                timeout=self.timeout,
+            )
+        if resp.status_code == 400 and (json_schema is not None or json_mode):
             payload.pop("response_format", None)
             resp = requests.post(
                 f"{self.base_url}/v1/chat/completions",
