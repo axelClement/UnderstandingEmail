@@ -125,8 +125,17 @@ def export_blank_sheets() -> None:
     print(f"Exported blind annotation sheets:\n  - {annot_csv}\n  - {rubric_csv}")
 
 
+def _norm_vote(val: str) -> str:
+    v = val.strip().lower()
+    if v in ("1", "y", "yes", "true", "si", "sí", "t"):
+        return "1"
+    if v in ("0", "n", "no", "false", "f"):
+        return "0"
+    return v
+
+
 def compute_agreement(path_a: Path, path_b: Path, columns: list[str]) -> None:
-    """Compare two filled annotation CSV files and print agreement, kappa & disagreements."""
+    """Compare two filled annotation CSV files and print agreement, kappa & Table 4.1 rates."""
     with path_a.open("r", encoding="utf-8-sig") as fa:
         rows_a = {r["id"]: r for r in csv.DictReader(fa)}
     with path_b.open("r", encoding="utf-8-sig") as fb:
@@ -136,28 +145,65 @@ def compute_agreement(path_a: Path, path_b: Path, columns: list[str]) -> None:
     if not common_ids:
         raise ValueError("No matching `id` rows found between the two CSV files.")
 
-    print(f"Comparing {len(common_ids)} shared items between {path_a.name} and {path_b.name}:")
+    n = len(common_ids)
+    print(f"Comparing {n} shared items between {path_a.name} and {path_b.name}:")
     for col in columns:
         if col not in rows_a[common_ids[0]] or col not in rows_b[common_ids[0]]:
             continue
-        vals_a = [rows_a[i][col].strip().lower() for i in common_ids]
-        vals_b = [rows_b[i][col].strip().lower() for i in common_ids]
+        vals_a = [_norm_vote(rows_a[i][col]) for i in common_ids]
+        vals_b = [_norm_vote(rows_b[i][col]) for i in common_ids]
+        if all(v == "" for v in vals_a) or all(v == "" for v in vals_b):
+            continue
         matches = sum(1 for a, b in zip(vals_a, vals_b) if a == b)
-        lo, hi = wilson_interval(matches, len(common_ids))
+        lo, hi = wilson_interval(matches, n)
         kappa = cohens_kappa(vals_a, vals_b)
+        pos_info = ""
+        if set(vals_a + vals_b) <= {"0", "1"}:
+            pa = sum(1 for v in vals_a if v == "1")
+            pb = sum(1 for v in vals_b if v == "1")
+            pboth = sum(1 for a, b in zip(vals_a, vals_b) if a == "1" and b == "1")
+            plo, phi = wilson_interval(pboth, n)
+            pos_info = (
+                f" | Positive: A={pa}/{n}, B={pb}/{n}, Both={pboth}/{n} "
+                f"({pboth/n:.1%}, 95% Wilson [{plo:.0%}–{phi:.0%}])"
+            )
         print(
-            f"  - {col}: {matches}/{len(common_ids)} ({matches/len(common_ids):.1%}, "
-            f"95% Wilson [{lo:.1%}, {hi:.1%}]) | Cohen's kappa = {kappa:.3f}"
+            f"  - {col}: agree {matches}/{n} ({matches/n:.1%}, "
+            f"95% Wilson [{lo:.1%}, {hi:.1%}]) | Cohen's kappa = {kappa:.3f}{pos_info}"
         )
         disagreements = [
             (i, rows_a[i][col], rows_b[i][col])
-            for i in common_ids
-            if rows_a[i][col].strip().lower() != rows_b[i][col].strip().lower()
+            for i, va, vb in zip(common_ids, vals_a, vals_b)
+            if va != vb
         ]
         if disagreements:
             print(f"    Disagreements ({len(disagreements)}):")
             for item_id, va, vb in disagreements[:10]:
                 print(f"      * {item_id}: A='{va}' vs B='{vb}'")
+
+    q_cols = ("q1_about_correct", "q2_action_correct", "q3_deadline_correct")
+    if all(c in rows_a[common_ids[0]] and c in rows_b[common_ids[0]] for c in q_cols):
+        all3_a = [
+            "1" if all(_norm_vote(rows_a[i][c]) == "1" for c in q_cols) else "0"
+            for i in common_ids
+        ]
+        all3_b = [
+            "1" if all(_norm_vote(rows_b[i][c]) == "1" for c in q_cols) else "0"
+            for i in common_ids
+        ]
+        if any(_norm_vote(rows_a[i][q_cols[0]]) != "" for i in common_ids):
+            m3 = sum(1 for a, b in zip(all3_a, all3_b) if a == b)
+            k3 = cohens_kappa(all3_a, all3_b)
+            pa3 = sum(1 for v in all3_a if v == "1")
+            pb3 = sum(1 for v in all3_b if v == "1")
+            pboth3 = sum(1 for a, b in zip(all3_a, all3_b) if a == "1" and b == "1")
+            lo3, hi3 = wilson_interval(pboth3, n)
+            print(
+                f"\n  [Table 4.1 Outcome 2.1 — All 3 Questions Correct]: "
+                f"A={pa3}/{n} ({pa3/n:.1%}), B={pb3}/{n} ({pb3/n:.1%}), "
+                f"Both={pboth3}/{n} ({pboth3/n:.1%}, 95% Wilson [{lo3:.0%}–{hi3:.0%}]) | "
+                f"Agreement={m3}/{n} ({m3/n:.1%}), kappa={k3:.3f}"
+            )
 
 
 def main() -> int:
